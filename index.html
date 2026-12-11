@@ -1,0 +1,3028 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Conjugueur" />
+  <meta name="theme-color" content="#F6F6F8" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <title>FR / ES Verb Dial</title>
+  <style>
+    /* 均匀 7x11 圆形点阵数字 SVG 样式（仅用于盲测模式数字） */
+    .dot-num {
+      display: block;
+      overflow: visible;
+      flex-shrink: 0;
+    }
+    .blind-num .dot-num { height: 13px; }
+    .blind-streak .dot-num { height: 13px; }
+    .sum-pct .dot-num { height: 39px; }
+    .sum-detail .dot-num { height: 11.5px; }
+    .air-cta .dot-num { height: 12px; }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --obsidian: #0B0B0D;
+      --ink: #0E0E11;
+      --ink-muted: #8E8E95;
+      --ink-subtle: #B5B5BC;
+      --orange: #FF4D1A;
+      --green: #22C55E;
+    }
+
+    body {
+      margin: 0;
+      padding: 14px 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(ellipse 80% 65% at 50% 20%, #FFFFFF 0%, #F3F3F5 55%, #E8E8EC 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", sans-serif;
+      color: var(--ink);
+    }
+
+    /* ==================== Air OS iOS 实体机壳 ==================== */
+    .phone-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .phone-stage::before {
+      content: "";
+      position: absolute;
+      left: 26px;
+      right: 26px;
+      bottom: -8px;
+      height: 26px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at 50% 50%, rgba(12, 12, 18, 0.22) 0%, rgba(12, 12, 18, 0.06) 58%, transparent 78%);
+      filter: blur(10px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .iphone-frame {
+      position: relative;
+      z-index: 1;
+      width: 374px;
+      height: 742px;
+      padding: 9px;
+      border-radius: 54px;
+      background: linear-gradient(155deg, #2D3138 0%, #121418 28%, #07080A 68%, #22262C 100%);
+      box-shadow:
+        0 32px 68px -16px rgba(15, 16, 24, 0.24),
+        0 10px 24px -8px rgba(15, 16, 24, 0.14),
+        inset 0 1px 1.2px rgba(255, 255, 255, 0.32),
+        inset 0 -1px 1.5px rgba(255, 255, 255, 0.12);
+    }
+
+    .side-btn {
+      position: absolute;
+      width: 2.5px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, #3A3F47 0%, #17191D 55%, #2D3138 100%);
+      pointer-events: none;
+    }
+    .side-btn.action { left: -2.5px; top: 122px; height: 24px; }
+    .side-btn.vol-up { left: -2.5px; top: 164px; height: 46px; }
+    .side-btn.vol-dn { left: -2.5px; top: 220px; height: 46px; }
+    .side-btn.power { right: -2.5px; top: 186px; height: 70px; }
+
+    .ios-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 45px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, #FAFAFC 0%, #F4F4F6 52%, #EFEFF2 100%);
+      box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.9);
+    }
+
+    /* 状态栏 + 灵动岛 */
+    .ios-statusbar {
+      position: relative;
+      height: 46px;
+      padding: 12px 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    .ios-time {
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      width: 52px;
+    }
+
+    .dynamic-island {
+      position: absolute;
+      left: 50%;
+      top: 10px;
+      transform: translateX(-50%);
+      width: 102px;
+      height: 27px;
+      border-radius: 99px;
+      background: #070709;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 9px;
+    }
+    .island-lens {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #2B3B5E 0%, #0E1320 55%, #040507 100%);
+    }
+
+    .ios-sys-icons {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 5px;
+      width: 64px;
+      color: var(--ink);
+    }
+
+    /* 主画布 */
+    .app-canvas {
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 8px 18px 10px;
+      overflow: hidden;
+    }
+
+    /* 顶部纯控制栏：左侧语言筛选 + 右侧功能键 */
+    .app-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 36px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 25;
+      padding: 0 2px;
+    }
+
+    .lang-anchor { position: relative; }
+
+    .lang-trigger {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 99px;
+      border: 1px solid rgba(255, 255, 255, 0.94);
+      background: linear-gradient(180deg, #FFFFFF 0%, #F3F3F6 100%);
+      box-shadow:
+        0 6px 14px rgba(15, 16, 24, 0.07),
+        0 1.5px 3px rgba(15, 16, 24, 0.05),
+        inset 0 1px 1px #FFFFFF;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.18s, color 0.18s;
+    }
+    .lang-trigger:active { transform: scale(0.95); }
+    .lang-trigger svg {
+      color: var(--ink-muted);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.16s;
+    }
+    .lang-trigger.open {
+      background: radial-gradient(circle at 35% 22%, #2C2C32 0%, #0D0D10 75%, #050507 100%);
+      border-color: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      box-shadow: 0 8px 18px rgba(10, 10, 14, 0.22);
+    }
+    .lang-trigger.open svg {
+      transform: rotate(180deg);
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    /* 悬浮语言选单 */
+    .lang-popover {
+      position: absolute;
+      left: 0;
+      top: calc(100% + 7px);
+      width: 152px;
+      padding: 5px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      box-shadow:
+        0 20px 38px rgba(15, 16, 24, 0.15),
+        0 4px 10px rgba(15, 16, 24, 0.06),
+        inset 0 1px 1px #FFFFFF;
+      display: none;
+      flex-direction: column;
+      gap: 3px;
+      z-index: 40;
+    }
+    .lang-popover.open {
+      display: flex;
+      animation: popIn 0.18s cubic-bezier(0.22, 1.12, 0.36, 1);
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(-6px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .lang-option {
+      border: none;
+      background: transparent;
+      border-radius: 13px;
+      padding: 9px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: background 0.14s, transform 0.1s;
+    }
+    .lang-option:hover { background: rgba(15, 16, 24, 0.04); }
+    .lang-option:active { transform: scale(0.97); }
+
+    .lo-main { display: flex; align-items: center; gap: 8px; }
+    .lo-code {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      width: 20px;
+    }
+    .lo-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .lo-dot {
+      width: 5.5px;
+      height: 5.5px;
+      border-radius: 50%;
+      background: transparent;
+    }
+
+    .lang-option.active {
+      background: radial-gradient(circle at 30% 15%, #2B2B32 0%, #0D0D10 75%, #050507 100%);
+      box-shadow: 0 6px 14px rgba(10, 10, 16, 0.2);
+    }
+    .lang-option.active .lo-code { color: rgba(255, 255, 255, 0.65); }
+    .lang-option.active .lo-title { color: #FFFFFF; }
+    .lang-option.active .lo-dot {
+      background: var(--orange);
+      box-shadow: 0 0 8px rgba(255, 77, 26, 0.85);
+    }
+
+    .top-pods { display: flex; align-items: center; gap: 7px; }
+
+    .air-pod {
+      position: relative;
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 99px;
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      background: linear-gradient(180deg, #FFFFFF 0%, #F3F3F6 100%);
+      box-shadow:
+        0 6px 14px rgba(15, 16, 24, 0.07),
+        0 1.5px 3px rgba(15, 16, 24, 0.05),
+        inset 0 1px 1px #FFFFFF;
+      color: #2B2B30;
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s, color 0.18s;
+    }
+    .air-pod:active { transform: scale(0.94); }
+    .air-pod:disabled { opacity: 0.4; cursor: not-allowed; }
+    .air-pod.circle { width: 32px; padding: 0; }
+
+    .micro-dot {
+      width: 4.5px;
+      height: 4.5px;
+      border-radius: 50%;
+      background: #D4D4DB;
+      transition: background 0.18s, box-shadow 0.18s;
+    }
+    .air-pod.circle .corner-dot {
+      position: absolute;
+      right: 4px;
+      bottom: 4px;
+      width: 4.5px;
+      height: 4.5px;
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 6px rgba(255, 77, 26, 0.55);
+      transition: opacity 0.18s;
+    }
+    .air-pod.muted .corner-dot { opacity: 0; }
+
+    .air-pod.active-dark {
+      background: radial-gradient(circle at 35% 22%, #2C2C32 0%, #0D0D10 75%, #050507 100%);
+      border-color: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      box-shadow: 0 8px 18px rgba(10, 10, 14, 0.24), inset 0 1px 1px rgba(255, 255, 255, 0.22);
+    }
+    .air-pod.active-dark .micro-dot {
+      background: var(--orange);
+      box-shadow: 0 0 7px rgba(255, 77, 26, 0.85);
+    }
+
+    /* 盲测胶囊进度条 */
+    .blind-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.85);
+      box-shadow: 0 6px 16px rgba(15, 16, 24, 0.05), inset 0 1px 1px #FFFFFF;
+      flex-shrink: 0;
+    }
+    .blind-bar.visible { display: flex; }
+
+    .blind-num { font-size: 12px; font-weight: 600; color: var(--ink); display: inline-flex; align-items: center; gap: 3px; }
+    .blind-num .dim { color: var(--ink-subtle); font-weight: 500; display: inline-flex; align-items: center; line-height: 1; }
+
+    .capsule-meter { display: flex; align-items: center; gap: 4px; }
+    .cap-pip {
+      width: 6px;
+      height: 14px;
+      border-radius: 99px;
+      background: #E4E4E9;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08);
+      transition: background 0.22s, transform 0.22s;
+    }
+    .cap-pip.current { background: var(--obsidian); transform: scaleY(1.16); }
+    .cap-pip.pass { background: var(--green); }
+    .cap-pip.fail { background: var(--orange); }
+
+    .blind-streak { font-size: 10.5px; font-weight: 700; color: var(--ink-muted); display: inline-flex; align-items: center; gap: 5px; }
+    .blind-streak strong { color: var(--ink); display: inline-flex; align-items: center; }
+
+    /* ==================== 核心视觉：陶瓷圆形星环拨盘 ==================== */
+    .dial-section {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 266px;
+      flex-shrink: 0;
+    }
+
+    .dial-arena {
+      position: relative;
+      width: 286px;
+      height: 262px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+    }
+
+    .dial-ticks-svg {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 214px;
+      height: 214px;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    /* 放大后的清晰人称刻度 */
+    .pronoun-node {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: #9898A1;
+      padding: 3px 8px;
+      border-radius: 99px;
+      cursor: pointer;
+      transition: color 0.18s, background 0.18s, transform 0.18s, box-shadow 0.18s;
+      z-index: 5;
+      white-space: nowrap;
+    }
+    .pronoun-node:hover { color: var(--ink); }
+    .pronoun-node.active {
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 4px 12px rgba(15, 16, 24, 0.08);
+    }
+    .ios-screen.in-challenge .pronoun-node { pointer-events: none; }
+
+    .dial-well {
+      position: relative;
+      width: 174px;
+      height: 174px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 24%, #FFFFFF 0%, #EFEFF3 58%, #E4E4E9 100%);
+      box-shadow:
+        inset 0 8px 20px rgba(15, 16, 28, 0.08),
+        inset 0 -6px 14px rgba(255, 255, 255, 0.92),
+        0 14px 32px rgba(15, 16, 28, 0.06),
+        0 1px 0 #FFFFFF;
+      overflow: hidden;
+      cursor: grab;
+    }
+    .dial-well:active { cursor: grabbing; }
+    .ios-screen.in-challenge .dial-well { cursor: default; }
+
+    .prism-aura {
+      position: absolute;
+      inset: -16px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 34% 40%, rgba(255, 186, 146, 0.42) 0%, transparent 46%),
+        radial-gradient(circle at 66% 62%, rgba(140, 198, 255, 0.4) 0%, transparent 48%),
+        radial-gradient(circle at 52% 28%, rgba(190, 232, 198, 0.34) 0%, transparent 44%),
+        radial-gradient(circle at 38% 72%, rgba(212, 186, 255, 0.3) 0%, transparent 45%);
+      filter: blur(20px);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .ios-screen.lang-es .prism-aura {
+      background:
+        radial-gradient(circle at 34% 38%, rgba(255, 168, 122, 0.46) 0%, transparent 48%),
+        radial-gradient(circle at 68% 60%, rgba(255, 214, 132, 0.42) 0%, transparent 48%),
+        radial-gradient(circle at 50% 26%, rgba(244, 170, 188, 0.34) 0%, transparent 44%),
+        radial-gradient(circle at 38% 74%, rgba(156, 206, 245, 0.3) 0%, transparent 46%);
+    }
+
+    .frosted-sheen {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.25) 45%, rgba(242, 242, 246, 0.15) 100%);
+      pointer-events: none;
+    }
+
+    .orbit-arm {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      transition: transform 0.32s cubic-bezier(0.22, 1.15, 0.36, 1);
+      z-index: 4;
+    }
+    .orbit-arm.dragging { transition: none; }
+
+    .thumb-puck {
+      position: absolute;
+      left: 50%;
+      top: 8px;
+      width: 32px;
+      height: 32px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 26%, #FFFFFF 0%, #F2F2F6 54%, #DCDCE3 100%);
+      box-shadow:
+        0 8px 16px rgba(15, 16, 24, 0.18),
+        0 2px 4px rgba(15, 16, 24, 0.12),
+        inset 0 2px 2px #FFFFFF,
+        inset 0 -2px 4px rgba(120, 120, 134, 0.24);
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 4.5px;
+    }
+    .thumb-puck::after {
+      content: "";
+      width: 3.5px;
+      height: 8.5px;
+      border-radius: 99px;
+      background: var(--obsidian);
+      box-shadow: 0 1px 1px rgba(255, 255, 255, 0.7);
+    }
+
+    /* 中央 3D 翻牌核心圆盘（极简，仅显示变位本身） */
+    .core-flip-stage {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 106px;
+      height: 106px;
+      transform: translate(-50%, -50%);
+      perspective: 700px;
+      z-index: 6;
+      cursor: pointer;
+    }
+
+    .core-coin {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.46s cubic-bezier(0.22, 1.08, 0.36, 1);
+    }
+    .core-coin.masked { transform: rotateY(180deg); }
+
+    .coin-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .coin-front {
+      background: radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.96) 0%, rgba(248, 248, 251, 0.9) 68%, rgba(235, 235, 240, 0.88) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 14px 28px rgba(15, 16, 28, 0.11),
+        0 2px 6px rgba(15, 16, 28, 0.06),
+        inset 0 2px 3px #FFFFFF;
+    }
+
+    .coin-verb {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.12;
+      max-width: 90px;
+      word-break: break-word;
+    }
+    .coin-verb.compact { font-size: 15px; }
+
+    .coin-eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 8px;
+      margin-top: 7px;
+      opacity: 0.3;
+      transition: opacity 0.2s;
+    }
+    .coin-eq span { width: 2px; height: 3px; border-radius: 99px; background: var(--ink); }
+    .coin-eq span:nth-child(2) { height: 6.5px; }
+    .coin-eq span:nth-child(3) { height: 4px; }
+    .coin-eq.speaking { opacity: 1; }
+    .coin-eq.speaking span {
+      background: var(--orange);
+      animation: eqWave 0.42s ease-in-out infinite alternate;
+    }
+    .coin-eq.speaking span:nth-child(2) { animation-delay: 0.12s; }
+    .coin-eq.speaking span:nth-child(3) { animation-delay: 0.24s; }
+    @keyframes eqWave {
+      from { height: 2.5px; }
+      to { height: 8.5px; }
+    }
+
+    .coin-back {
+      transform: rotateY(180deg);
+      background: radial-gradient(circle at 30% 20%, #34343B 0%, #121216 48%, #050507 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        0 18px 34px rgba(8, 8, 12, 0.36),
+        0 4px 10px rgba(8, 8, 12, 0.24),
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.28),
+        inset 0 -3px 8px rgba(0, 0, 0, 0.7);
+      color: #FFFFFF;
+      justify-content: space-between;
+      padding: 12px 10px 10px;
+    }
+    .coin-back-notch {
+      width: 3.5px;
+      height: 11px;
+      border-radius: 99px;
+      background: #F4F4F7;
+      box-shadow: 0 0 6px rgba(255, 255, 255, 0.35);
+    }
+    .coin-back-label { display: flex; flex-direction: column; gap: 2px; }
+    .coin-back-title { font-size: 13px; font-weight: 600; color: #FFFFFF; }
+    .coin-back-sub { font-size: 9.5px; font-weight: 500; color: #8E8E96; }
+    .coin-back-pip {
+      width: 5.5px;
+      height: 5.5px;
+      border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 9px rgba(255, 77, 26, 0.9);
+    }
+
+    /* ==================== 中央变位短语与例句 ==================== */
+    .readout-block {
+      text-align: center;
+      padding: 0 6px;
+      min-height: 62px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .readout-primary {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.2;
+      cursor: pointer;
+    }
+
+    .readout-example {
+      margin-top: 5px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      line-height: 1.38;
+      cursor: pointer;
+      transition: color 0.16s;
+    }
+    .readout-example.reading { color: var(--ink); }
+    .readout-example .zh-sub {
+      display: block;
+      font-size: 11px;
+      color: var(--ink-subtle);
+      margin-top: 1px;
+    }
+
+    /* ==================== 底部 Air OS 陶瓷 Bento 控制台 ==================== */
+    .bento-dock {
+      position: relative;
+      height: 184px;
+      border-radius: 28px;
+      padding: 12px;
+      background: linear-gradient(180deg, #EBEBF0 0%, #E5E5EB 100%);
+      box-shadow:
+        inset 0 2px 8px rgba(15, 16, 24, 0.06),
+        0 1px 0 rgba(255, 255, 255, 0.95);
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 12px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .bento-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+      gap: 10px;
+    }
+
+    .tense-knob {
+      position: relative;
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      background: radial-gradient(circle at 32% 24%, #FFFFFF 0%, #F4F4F7 65%, #E8E8EE 100%);
+      box-shadow:
+        0 10px 20px rgba(15, 16, 24, 0.09),
+        0 2px 4px rgba(15, 16, 24, 0.05),
+        inset 0 2px 2px #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .tense-knob:active { transform: scale(0.95); }
+    .ios-screen.in-challenge .tense-knob { pointer-events: none; }
+
+    .tense-knob-text { font-size: 11.5px; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); }
+    .tense-knob-code { font-size: 8.5px; font-weight: 600; letter-spacing: 0.06em; color: var(--ink-muted); margin-top: 1px; }
+
+    .tense-orbit {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      transition: transform 0.28s cubic-bezier(0.22, 1.15, 0.36, 1);
+    }
+    .tense-orbit::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 7px;
+      width: 5px;
+      height: 5px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: var(--obsidian);
+    }
+
+    /* 左下纯白词库卡（去掉 01/24，只保留动词与等级） */
+    .bank-card {
+      width: 84px;
+      height: 74px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      background: linear-gradient(180deg, #FFFFFF 0%, #F5F5F8 100%);
+      box-shadow:
+        0 10px 20px rgba(15, 16, 24, 0.08),
+        0 2px 4px rgba(15, 16, 24, 0.04),
+        inset 0 2px 2px #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .bank-card:active { transform: scale(0.95); }
+    .ios-screen.in-challenge .bank-card { pointer-events: none; opacity: 0.65; }
+
+    .bank-card-verb {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+    .bank-card-pill {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      background: #EFEFF3;
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
+
+    .click-wheel-wrap { display: flex; align-items: center; justify-content: center; height: 100%; }
+
+    .click-wheel {
+      position: relative;
+      width: 156px;
+      height: 156px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 24%, #FFFFFF 0%, #F5F5F8 64%, #EAEAEF 100%);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      box-shadow:
+        0 14px 28px rgba(15, 16, 24, 0.1),
+        0 2px 6px rgba(15, 16, 24, 0.05),
+        inset 0 2px 3px #FFFFFF;
+    }
+
+    .cw-btn {
+      position: absolute;
+      border: none;
+      background: transparent;
+      color: #2E2E34;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      transition: transform 0.1s ease, color 0.15s, background 0.15s;
+    }
+    .cw-btn:hover { color: var(--ink); background: rgba(0, 0, 0, 0.03); }
+
+    .cw-top { top: 4px; left: 50%; transform: translateX(-50%); }
+    .cw-top:active { transform: translateX(-50%) scale(0.88); }
+    .cw-bottom { bottom: 4px; left: 50%; transform: translateX(-50%); }
+    .cw-bottom:active { transform: translateX(-50%) scale(0.88); }
+    .cw-left { left: 4px; top: 50%; transform: translateY(-50%); }
+    .cw-left:active { transform: translateY(-50%) scale(0.88); }
+    .cw-right { right: 4px; top: 50%; transform: translateY(-50%); }
+    .cw-right:active { transform: translateY(-50%) scale(0.88); }
+
+    .cw-center {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 56px;
+      height: 56px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      background: linear-gradient(180deg, #E7E7EC 0%, #F4F4F7 100%);
+      box-shadow:
+        inset 0 3px 7px rgba(15, 16, 24, 0.1),
+        inset 0 -2px 4px rgba(255, 255, 255, 0.9),
+        0 1px 2px rgba(255, 255, 255, 0.9);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.1s ease;
+    }
+    .cw-center:active { transform: translate(-50%, -50%) scale(0.94); }
+    .cw-center-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #B8B8C0;
+      transition: background 0.18s, box-shadow 0.18s;
+    }
+    .cw-center.active-dot .cw-center-dot {
+      background: var(--orange);
+      box-shadow: 0 0 8px rgba(255, 77, 26, 0.7);
+    }
+
+    /* 盲测覆盖层 */
+    .blind-dock {
+      position: absolute;
+      inset: 0;
+      border-radius: 28px;
+      padding: 16px;
+      background: linear-gradient(180deg, #EFEFF3 0%, #E7E7EC 100%);
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 8;
+    }
+    .blind-dock.visible { display: flex; }
+
+    .blind-summary-stats { display: flex; align-items: baseline; justify-content: space-between; padding: 0 4px; }
+    .sum-pct { color: var(--ink); display: inline-flex; align-items: flex-end; gap: 5px; line-height: 1; }
+    .sum-pct-unit { font-size: 18px; font-weight: 600; color: var(--ink-muted); line-height: 1; padding-bottom: 1px; }
+    .sum-detail { text-align: right; font-size: 11px; font-weight: 600; color: var(--ink-muted); line-height: 1.5; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+    .sum-detail-row { display: inline-flex; align-items: center; gap: 4px; line-height: 1; }
+    .sum-detail-row > * { display: inline-flex; align-items: center; line-height: 1; }
+    .sum-detail strong { color: var(--ink); }
+
+    .sum-missed { display: flex; flex-wrap: wrap; gap: 5px; max-height: 44px; overflow-y: auto; padding: 2px; }
+    .missed-tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ink);
+      background: #FFFFFF;
+      padding: 3px 8px;
+      border-radius: 99px;
+      box-shadow: 0 2px 6px rgba(15, 16, 24, 0.06);
+    }
+
+    .blind-action-row { display: grid; gap: 10px; width: 100%; }
+    .blind-action-row.cols-1 { grid-template-columns: 1fr; }
+    .blind-action-row.cols-2 { grid-template-columns: 1fr 1fr; }
+
+    .air-cta {
+      height: 52px;
+      border-radius: 26px;
+      border: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .air-cta:active { transform: scale(0.96); }
+    .air-cta.obsidian {
+      background: radial-gradient(circle at 35% 15%, #2D2D34 0%, #0E0E12 72%, #050507 100%);
+      color: #FFFFFF;
+      box-shadow: 0 14px 28px rgba(10, 10, 16, 0.28), inset 0 1.5px 1px rgba(255, 255, 255, 0.24);
+    }
+    .air-cta.ceramic {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F4F4F7 100%);
+      color: var(--ink);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      box-shadow: 0 10px 22px rgba(15, 16, 24, 0.08), inset 0 2px 2px #FFFFFF;
+    }
+    .cta-pip { width: 6px; height: 6px; border-radius: 50%; }
+    .cta-pip.orange { background: var(--orange); box-shadow: 0 0 8px rgba(255, 77, 26, 0.85); }
+    .cta-pip.green { background: var(--green); box-shadow: 0 0 8px rgba(34, 197, 94, 0.75); }
+    .cta-pip.red { background: var(--orange); }
+
+    .blind-context-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow: inset 0 1px 1px #FFFFFF, 0 4px 12px rgba(15, 16, 24, 0.04);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .blind-context-pill span:last-child { font-size: 11px; color: var(--ink-muted); font-weight: 500; }
+
+    /* ==================== iOS 磨砂词库上拉面板 ==================== */
+    .verb-sheet {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      background: rgba(246, 246, 248, 0.88);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      display: none;
+      flex-direction: column;
+      padding: 14px 18px 16px;
+    }
+    .verb-sheet.open {
+      display: flex;
+      animation: sheetUp 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes sheetUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .sheet-banks {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 99px;
+      background: #E8E8ED;
+      box-shadow: inset 0 1px 3px rgba(15, 16, 24, 0.08);
+    }
+    .sheet-bank-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 14px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .sheet-bank-btn.active {
+      background: var(--obsidian);
+      color: #FFFFFF;
+      box-shadow: 0 3px 8px rgba(10, 10, 16, 0.2);
+    }
+
+    .sheet-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      background: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(15, 16, 24, 0.08);
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sheet-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      overflow-y: auto;
+      padding-bottom: 8px;
+      flex: 1;
+      scrollbar-width: none;
+    }
+    .sheet-grid::-webkit-scrollbar { display: none; }
+
+    .sheet-verb {
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: 16px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F5F5F8 100%);
+      box-shadow: 0 6px 14px rgba(15, 16, 24, 0.05), inset 0 1px 1px #FFFFFF;
+      padding: 11px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.16s, color 0.16s;
+    }
+    .sheet-verb:active { transform: scale(0.95); }
+    .sheet-verb.active {
+      background: radial-gradient(circle at 35% 20%, #2C2C32 0%, #0D0D10 75%, #050507 100%);
+      border-color: rgba(255, 255, 255, 0.12);
+      box-shadow: 0 10px 20px rgba(10, 10, 16, 0.22);
+    }
+    .sheet-verb .sv-fr { display: block; font-size: 13.5px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em; }
+    .sheet-verb .sv-zh { display: block; font-size: 10px; font-weight: 500; color: var(--ink-muted); margin-top: 2px; }
+    .sheet-verb.active .sv-fr { color: #FFFFFF; }
+    .sheet-verb.active .sv-zh { color: #9A9AA3; }
+
+
+    .sheet-actions { display: inline-flex; align-items: center; gap: 6px; }
+    .sheet-icon-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      background: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(15, 16, 24, 0.08);
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s, background 0.15s, color 0.15s;
+    }
+    .sheet-icon-btn:active { transform: scale(0.92); }
+    .sheet-icon-btn.active {
+      background: var(--obsidian);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .import-panel {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      min-height: 0;
+    }
+    .import-panel.open { display: flex; }
+    .sheet-grid.hidden { display: none; }
+
+    .import-textarea {
+      flex: 1;
+      width: 100%;
+      resize: none;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      background: #FFFFFF;
+      box-shadow: inset 0 2px 6px rgba(15, 16, 24, 0.05), 0 4px 12px rgba(15, 16, 24, 0.04);
+      padding: 12px;
+      font-family: "SF Mono", ui-monospace, Menlo, monospace;
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--ink);
+      outline: none;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .import-textarea::placeholder { color: var(--ink-subtle); }
+
+    .import-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 0 2px;
+    }
+    .import-status {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      min-height: 15px;
+    }
+    .import-status.ok { color: #16A34A; }
+    .import-status.err { color: var(--orange); }
+
+    .import-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .import-link-btn {
+      border: none;
+      background: transparent;
+      padding: 0;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+    .import-link-btn:hover { color: var(--ink); }
+    .import-link-btn.danger { color: var(--orange); }
+
+    .import-btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .import-btn {
+      height: 44px;
+      border-radius: 22px;
+      border: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s;
+    }
+    .import-btn:active { transform: scale(0.96); }
+    .import-btn.primary {
+      background: radial-gradient(circle at 35% 15%, #2D2D34 0%, #0E0E12 72%, #050507 100%);
+      color: #FFFFFF;
+      box-shadow: 0 10px 20px rgba(10, 10, 16, 0.22);
+    }
+    .import-btn.secondary {
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      box-shadow: 0 6px 14px rgba(15, 16, 24, 0.06);
+    }
+
+    /* Home Indicator */
+    .ios-home-bar {
+      height: 22px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 4px;
+    }
+    .ios-home-pill {
+      width: 122px;
+      height: 4.5px;
+      border-radius: 99px;
+      background: rgba(14, 14, 17, 0.85);
+    }
+
+    html, body { overscroll-behavior: none; }
+    @media (max-width: 540px), (display-mode: standalone) {
+      body { padding: 0; background: #F5F5F7; }
+      .phone-stage::before,
+      .side-btn,
+      .ios-statusbar,
+      .ios-home-bar { display: none; }
+      .phone-stage { width: 100%; }
+      .iphone-frame {
+        width: 100%;
+        height: auto;
+        min-height: 100dvh;
+        padding: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
+      }
+      .ios-screen {
+        border-radius: 0;
+        min-height: 100dvh;
+        padding-top: env(safe-area-inset-top);
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+      .app-canvas { padding: 16px 18px 22px; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="phone-stage">
+    <div class="iphone-frame">
+      <span class="side-btn action" aria-hidden="true"></span>
+      <span class="side-btn vol-up" aria-hidden="true"></span>
+      <span class="side-btn vol-dn" aria-hidden="true"></span>
+      <span class="side-btn power" aria-hidden="true"></span>
+
+      <div class="ios-screen lang-fr" id="iosScreen">
+        <!-- iOS 状态栏 + 灵动岛 -->
+        <div class="ios-statusbar" aria-hidden="true">
+          <span class="ios-time" id="iosClock">9:41</span>
+          <div class="dynamic-island">
+            <span class="island-lens"></span>
+          </div>
+          <div class="ios-sys-icons">
+            <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor">
+              <rect x="0.5" y="7" width="2.6" height="3.5" rx="0.8"/>
+              <rect x="4.5" y="5" width="2.6" height="5.5" rx="0.8"/>
+              <rect x="8.5" y="2.8" width="2.6" height="7.7" rx="0.8"/>
+              <rect x="12.5" y="0.5" width="2.6" height="10" rx="0.8"/>
+            </svg>
+            <svg width="14" height="11" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <path d="M1.5 4.2a9.8 9.8 0 0 1 13 0"/>
+              <path d="M4.2 7a6 6 0 0 1 7.6 0"/>
+              <circle cx="8" cy="10" r="1.2" fill="currentColor" stroke="none"/>
+            </svg>
+            <svg width="24" height="11.5" viewBox="0 0 25 12" fill="none">
+              <rect x="0.7" y="1" width="21" height="10" rx="3" stroke="currentColor" stroke-opacity="0.38" stroke-width="1.1"/>
+              <rect x="2.4" y="2.6" width="16.5" height="6.8" rx="1.6" fill="currentColor"/>
+              <path d="M23.2 4.2v3.6a1.4 1.4 0 0 0 0-3.6z" fill="currentColor" fill-opacity="0.4"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 主画布 -->
+        <div class="app-canvas">
+          <!-- 顶部极简控制行：左侧语言筛选 + 右侧微控键 -->
+          <div class="app-header">
+            <div class="lang-anchor" id="langAnchor">
+              <button class="lang-trigger" id="langTrigger" aria-haspopup="listbox" aria-expanded="false">
+                <span id="langLabel">法语</span>
+                <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2.2 3.8L5 6.6l2.8-2.8"/>
+                </svg>
+              </button>
+
+              <div class="lang-popover" id="langPopover" role="listbox">
+                <button class="lang-option active" data-lang="fr" role="option">
+                  <span class="lo-main">
+                    <span class="lo-code">FR</span>
+                    <span class="lo-title">法语</span>
+                  </span>
+                  <span class="lo-dot"></span>
+                </button>
+                <button class="lang-option" data-lang="es" role="option">
+                  <span class="lo-main">
+                    <span class="lo-code">ES</span>
+                    <span class="lo-title">西班牙语</span>
+                  </span>
+                  <span class="lo-dot"></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="top-pods">
+              <button class="air-pod" id="maskBtn">
+                <span class="micro-dot"></span>
+                <span>遮罩</span>
+              </button>
+              <button class="air-pod" id="challengeBtn">
+                <span class="micro-dot"></span>
+                <span>盲测</span>
+              </button>
+              <button class="air-pod circle" id="soundBtn" aria-label="音效">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor">
+                  <rect x="2" y="9" width="2" height="5" rx="1"/>
+                  <rect x="5.3" y="5" width="2" height="9" rx="1"/>
+                  <rect x="8.6" y="7" width="2" height="7" rx="1"/>
+                  <rect x="12" y="3.5" width="2" height="10.5" rx="1"/>
+                </svg>
+                <span class="corner-dot"></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 盲测进度条 -->
+          <div class="blind-bar" id="blindBar">
+            <span class="blind-num" id="blindNum"><span class="px-num">01</span><span class="dim">/</span><span class="dim px-num">10</span></span>
+            <div class="capsule-meter" id="capsuleMeter"></div>
+            <span class="blind-streak" id="blindStreak">STR <strong class="px-num">0</strong></span>
+          </div>
+
+          <!-- 核心视觉：陶瓷圆形星环拨盘 -->
+          <div class="dial-section">
+            <div class="dial-arena" id="dialArena">
+              <svg class="dial-ticks-svg" id="dialTicksSvg" viewBox="0 0 214 214" aria-hidden="true"></svg>
+
+              <div class="dial-well" id="dialWell">
+                <div class="prism-aura" id="prismAura"></div>
+                <div class="frosted-sheen"></div>
+                <div class="orbit-arm" id="orbitArm">
+                  <div class="thumb-puck"></div>
+                </div>
+              </div>
+
+              <div class="core-flip-stage" id="coreFlipStage">
+                <div class="core-coin" id="coreCoin">
+                  <div class="coin-face coin-front">
+                    <span class="coin-verb" id="coinVerb">suis</span>
+                    <div class="coin-eq" id="coinEq" aria-hidden="true">
+                      <span></span><span></span><span></span>
+                    </div>
+                  </div>
+                  <div class="coin-face coin-back">
+                    <span class="coin-back-notch"></span>
+                    <div class="coin-back-label">
+                      <span class="coin-back-title" id="backVerb">être</span>
+                      <span class="coin-back-sub" id="backTense">现在时</span>
+                    </div>
+                    <span class="coin-back-pip"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 中央变位短语与例句 -->
+          <div class="readout-block">
+            <div class="readout-primary" id="readoutPrimary">
+              <span id="primaryPhrase">Je suis</span>
+            </div>
+            <div class="readout-example" id="readoutExample">
+              <span id="exampleFr">Je suis à Paris.</span>
+              <span class="zh-sub" id="exampleZh">我在巴黎。</span>
+            </div>
+          </div>
+
+          <!-- 底部陶瓷 Bento 控制台 -->
+          <div class="bento-dock">
+            <div class="bento-left">
+              <button class="tense-knob" id="tenseKnob" title="切换时态">
+                <span class="tense-orbit" id="tenseOrbit"></span>
+                <span class="tense-knob-text" id="tenseKnobText">现在时</span>
+                <span class="tense-knob-code" id="tenseKnobCode">PRÉS</span>
+              </button>
+
+              <button class="bank-card" id="openSheetBtn" title="打开词库">
+                <span class="bank-card-verb" id="bankCardVerb">être</span>
+                <span class="bank-card-pill" id="bankCardLevel">ALL</span>
+              </button>
+            </div>
+
+            <div class="click-wheel-wrap">
+              <div class="click-wheel">
+                <button class="cw-btn cw-top" id="cwCatalogBtn" aria-label="词库">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
+                    <circle cx="3.5" cy="3.5" r="1.5"/>
+                    <circle cx="10.5" cy="3.5" r="1.5"/>
+                    <circle cx="3.5" cy="10.5" r="1.5"/>
+                    <circle cx="10.5" cy="10.5" r="1.5"/>
+                  </svg>
+                </button>
+                <button class="cw-btn cw-left" id="cwPrevBtn" aria-label="上一个动词">
+                  <svg width="16" height="14" viewBox="0 0 18 14" fill="currentColor">
+                    <path d="M8.5 7L16 12.2V1.8L8.5 7zM1 7l7.5 5.2V1.8L1 7z"/>
+                  </svg>
+                </button>
+                <button class="cw-btn cw-right" id="cwNextBtn" aria-label="下一个动词">
+                  <svg width="16" height="14" viewBox="0 0 18 14" fill="currentColor">
+                    <path d="M9.5 7L2 1.8v10.4L9.5 7zM17 7L9.5 1.8v10.4L17 7z"/>
+                  </svg>
+                </button>
+                <button class="cw-btn cw-bottom" id="cwSpeakExBtn" aria-label="朗读例句">
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                    <path d="M3 5.5v5"/>
+                    <path d="M6.5 3v10"/>
+                    <path d="M10 4.5v7"/>
+                    <path d="M13.5 6.5v3"/>
+                  </svg>
+                </button>
+                <button class="cw-center" id="cwCenterBtn" aria-label="翻牌或发声">
+                  <span class="cw-center-dot"></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="blind-dock" id="blindDock"></div>
+          </div>
+
+          <!-- 词库上拉面板 -->
+          <div class="verb-sheet" id="verbSheet">
+            <div class="sheet-head">
+              <div class="sheet-banks" id="sheetBanks"></div>
+              <div class="sheet-actions">
+                <button class="sheet-icon-btn" id="toggleImportBtn" aria-label="导入或导出词库" title="新增 / 导入词库">
+                  <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                    <path d="M7 2.5v9M2.5 7h9"/>
+                  </svg>
+                </button>
+                <button class="sheet-icon-btn" id="closeSheetBtn" aria-label="关闭">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                    <path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="sheet-grid" id="sheetGrid"></div>
+            <div class="import-panel" id="importPanel">
+              <textarea class="import-textarea" id="importInput" spellcheck="false" placeholder="粘贴单条或多条动词 JSON（对象或数组）"></textarea>
+              <div class="import-meta-row">
+                <span class="import-status" id="importStatus"></span>
+                <div class="import-links">
+                  <button class="import-link-btn" id="fillTemplateBtn">模板</button>
+                  <button class="import-link-btn danger" id="resetCustomBtn" style="display:none">重置本地</button>
+                </div>
+              </div>
+              <div class="import-btn-row">
+                <button class="import-btn secondary" id="exportDeckBtn">导出 JSON</button>
+                <button class="import-btn primary" id="applyImportBtn">导入词库</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ios-home-bar" aria-hidden="true">
+          <span class="ios-home-pill"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      const el = document.getElementById("iosClock");
+      if (el) el.textContent = `${now.getHours()}:${String(now.getMinutes()).padStart(2, "0")}`;
+    }
+    updateClock();
+    setInterval(updateClock, 30000);
+
+    // 1. 双语词库（法语 24 词 + 西班牙语 24 词 = 864 条变位）
+    const TENSE_KEYS = ["present", "passe", "imparfait"];
+    const AVOIR_AUX = ["ai", "as", "a", "avons", "avez", "ont"];
+    const ETRE_AUX = ["suis", "es", "est", "sommes", "êtes", "sont"];
+    const ZH_PRONOUNS_FR_M = ["我", "你", "他", "我们", "您", "他们"];
+    const ZH_PRONOUNS_FR_F = ["我", "你", "她", "我们", "您", "他们"];
+    const ZH_PRONOUNS_ES_M = ["我", "你", "他", "我们", "你们", "他们"];
+    const ZH_PRONOUNS_ES_F = ["我", "你", "她", "我们", "你们", "他们"];
+
+    const RAW_FR = [
+      { id: "etre", inf: "être", zh: "是 / 存在", level: "A1", aux: "avoir", pp: "été", femThird: true,
+        pres: ["suis", "es", "est", "sommes", "êtes", "sont"],
+        imp: ["étais", "étais", "était", "étions", "étiez", "étaient"],
+        ex: { present: ["à Paris.", "在巴黎。"], passe: ["à l'heure.", "按时到了。"], imparfait: ["au bureau.", "当时在办公室。"] } },
+      { id: "avoir", inf: "avoir", zh: "有 / 拥有", level: "A1", aux: "avoir", pp: "eu", femThird: false,
+        pres: ["ai", "as", "a", "avons", "avez", "ont"],
+        imp: ["avais", "avais", "avait", "avions", "aviez", "avaient"],
+        ex: { present: ["le temps.", "有时间。"], passe: ["une idée.", "想到了一个主意。"], imparfait: ["un chat.", "以前养过一只猫。"] } },
+      { id: "aller", inf: "aller", zh: "去", level: "A1", aux: "etre", pp: "allé", femThird: true,
+        pres: ["vais", "vas", "va", "allons", "allez", "vont"],
+        imp: ["allais", "allais", "allait", "allions", "alliez", "allaient"],
+        ex: { present: ["au marché.", "去集市。"], passe: ["au musée.", "去了博物馆。"], imparfait: ["à la mer.", "以前常去海边。"] } },
+      { id: "faire", inf: "faire", zh: "做", level: "A1", aux: "avoir", pp: "fait", femThird: false,
+        pres: ["fais", "fais", "fait", "faisons", "faites", "font"],
+        imp: ["faisais", "faisais", "faisait", "faisions", "faisiez", "faisaient"],
+        ex: { present: ["du sport.", "做运动。"], passe: ["un gâteau.", "做了个蛋糕。"], imparfait: ["du vélo.", "以前常骑车。"] } },
+      { id: "dire", inf: "dire", zh: "说", level: "A1", aux: "avoir", pp: "dit", femThird: true,
+        pres: ["dis", "dis", "dit", "disons", "dites", "disent"],
+        imp: ["disais", "disais", "disait", "disions", "disiez", "disaient"],
+        ex: { present: ["la vérité.", "说实话。"], passe: ["bonjour.", "打了招呼。"], imparfait: ["toujours merci.", "以前总说谢谢。"] } },
+      { id: "pouvoir", inf: "pouvoir", zh: "能够", level: "A1", aux: "avoir", pp: "pu", femThird: false,
+        pres: ["peux", "peux", "peut", "pouvons", "pouvez", "peuvent"],
+        imp: ["pouvais", "pouvais", "pouvait", "pouvions", "pouviez", "pouvaient"],
+        ex: { present: ["venir demain.", "明天能来。"], passe: ["finir tôt.", "提前完成了。"], imparfait: ["rester ici.", "当时能留在这儿。"] } },
+      { id: "vouloir", inf: "vouloir", zh: "想要", level: "A1", aux: "avoir", pp: "voulu", femThird: true,
+        pres: ["veux", "veux", "veut", "voulons", "voulez", "veulent"],
+        imp: ["voulais", "voulais", "voulait", "voulions", "vouliez", "voulaient"],
+        ex: { present: ["un café.", "想要一杯咖啡。"], passe: ["essayer.", "当时想试一试。"], imparfait: ["partir tôt.", "当时想早点走。"] } },
+      { id: "venir", inf: "venir", zh: "来", level: "A1", aux: "etre", pp: "venu", femThird: false,
+        pres: ["viens", "viens", "vient", "venons", "venez", "viennent"],
+        imp: ["venais", "venais", "venait", "venions", "veniez", "venaient"],
+        ex: { present: ["en train.", "坐火车来。"], passe: ["ce matin.", "今早过来了。"], imparfait: ["chaque été.", "以前每夏都来。"] } },
+      { id: "prendre", inf: "prendre", zh: "拿 / 乘坐", level: "A1", aux: "avoir", pp: "pris", femThird: true,
+        pres: ["prends", "prends", "prend", "prenons", "prenez", "prennent"],
+        imp: ["prenais", "prenais", "prenait", "prenions", "preniez", "prenaient"],
+        ex: { present: ["le métro.", "坐地铁。"], passe: ["un taxi.", "打了出租车。"], imparfait: ["le bus.", "以前常坐公交。"] } },
+      { id: "parler", inf: "parler", zh: "说话", level: "A1", aux: "avoir", pp: "parlé", femThird: false,
+        pres: ["parle", "parles", "parle", "parlons", "parlez", "parlent"],
+        imp: ["parlais", "parlais", "parlait", "parlions", "parliez", "parlaient"],
+        ex: { present: ["français.", "说法语。"], passe: ["avec Paul.", "和保罗聊过了。"], imparfait: ["très vite.", "当时说得很快。"] } },
+      { id: "aimer", inf: "aimer", zh: "喜欢", level: "A1", aux: "avoir", pp: "aimé", femThird: true,
+        pres: ["aime", "aimes", "aime", "aimons", "aimez", "aiment"],
+        imp: ["aimais", "aimais", "aimait", "aimions", "aimiez", "aimaient"],
+        ex: { present: ["ce quartier.", "喜欢这个街区。"], passe: ["ce film.", "喜欢这部电影。"], imparfait: ["le jazz.", "以前爱听爵士。"] } },
+      { id: "manger", inf: "manger", zh: "吃", level: "A1", aux: "avoir", pp: "mangé", femThird: false,
+        pres: ["mange", "manges", "mange", "mangeons", "mangez", "mangent"],
+        imp: ["mangeais", "mangeais", "mangeait", "mangions", "mangiez", "mangeaient"],
+        ex: { present: ["au calme.", "安静地吃饭。"], passe: ["des crêpes.", "吃了可丽饼。"], imparfait: ["ensemble.", "当时一起吃饭。"] } },
+      { id: "finir", inf: "finir", zh: "完成", level: "A1", aux: "avoir", pp: "fini", femThird: true,
+        pres: ["finis", "finis", "finit", "finissons", "finissez", "finissent"],
+        imp: ["finissais", "finissais", "finissait", "finissions", "finissiez", "finissaient"],
+        ex: { present: ["à midi.", "中午结束。"], passe: ["le projet.", "完成了项目。"], imparfait: ["tard le soir.", "以前很晚收工。"] } },
+      { id: "boire", inf: "boire", zh: "喝", level: "A1", aux: "avoir", pp: "bu", femThird: false,
+        pres: ["bois", "bois", "boit", "buvons", "buvez", "boivent"],
+        imp: ["buvais", "buvais", "buvait", "buvions", "buviez", "buvaient"],
+        ex: { present: ["du thé.", "喝茶。"], passe: ["un jus frais.", "喝了鲜果汁。"], imparfait: ["du cacao.", "以前常喝热可可。"] } },
+      { id: "savoir", inf: "savoir", zh: "知道", level: "A2", aux: "avoir", pp: "su", femThird: true,
+        pres: ["sais", "sais", "sait", "savons", "savez", "savent"],
+        imp: ["savais", "savais", "savait", "savions", "saviez", "savaient"],
+        ex: { present: ["la réponse.", "知道答案。"], passe: ["la nouvelle.", "得知了消息。"], imparfait: ["nager tôt.", "很小就会游泳。"] } },
+      { id: "devoir", inf: "devoir", zh: "必须", level: "A2", aux: "avoir", pp: "dû", femThird: false,
+        pres: ["dois", "dois", "doit", "devons", "devez", "doivent"],
+        imp: ["devais", "devais", "devait", "devions", "deviez", "devaient"],
+        ex: { present: ["partir tôt.", "得早点出发。"], passe: ["changer de plan.", "临时改了计划。"], imparfait: ["travailler tard.", "当时常加班。"] } },
+      { id: "voir", inf: "voir", zh: "看见", level: "A2", aux: "avoir", pp: "vu", femThird: true,
+        pres: ["vois", "vois", "voit", "voyons", "voyez", "voient"],
+        imp: ["voyais", "voyais", "voyait", "voyions", "voyiez", "voyaient"],
+        ex: { present: ["la mer.", "能看见海。"], passe: ["l'exposition.", "看了这场展。"], imparfait: ["souvent Claire.", "以前常见克莱尔。"] } },
+      { id: "partir", inf: "partir", zh: "出发", level: "A2", aux: "etre", pp: "parti", femThird: true,
+        pres: ["pars", "pars", "part", "partons", "partez", "partent"],
+        imp: ["partais", "partais", "partait", "partions", "partiez", "partaient"],
+        ex: { present: ["à huit heures.", "八点出发。"], passe: ["en voyage.", "去旅行了。"], imparfait: ["en vacances.", "当时正要去度假。"] } },
+      { id: "sortir", inf: "sortir", zh: "出去", level: "A2", aux: "etre", pp: "sorti", femThird: false,
+        pres: ["sors", "sors", "sort", "sortons", "sortez", "sortent"],
+        imp: ["sortais", "sortais", "sortait", "sortions", "sortiez", "sortaient"],
+        ex: { present: ["ce soir.", "今晚出门。"], passe: ["du bureau.", "离开办公室了。"], imparfait: ["chaque samedi.", "以前每逢周六出门。"] } },
+      { id: "mettre", inf: "mettre", zh: "放 / 穿", level: "A2", aux: "avoir", pp: "mis", femThird: true,
+        pres: ["mets", "mets", "met", "mettons", "mettez", "mettent"],
+        imp: ["mettais", "mettais", "mettait", "mettions", "mettiez", "mettaient"],
+        ex: { present: ["la table.", "摆好餐具。"], passe: ["un manteau.", "穿了大衣。"], imparfait: ["un chapeau.", "以前总戴帽子。"] } },
+      { id: "lire", inf: "lire", zh: "阅读", level: "A2", aux: "avoir", pp: "lu", femThird: false,
+        pres: ["lis", "lis", "lit", "lisons", "lisez", "lisent"],
+        imp: ["lisais", "lisais", "lisait", "lisions", "lisiez", "lisaient"],
+        ex: { present: ["le journal.", "看报纸。"], passe: ["ce roman.", "读了这本小说。"], imparfait: ["le soir.", "以前睡前看书。"] } },
+      { id: "ecrire", inf: "écrire", zh: "写", level: "A2", aux: "avoir", pp: "écrit", femThird: true,
+        pres: ["écris", "écris", "écrit", "écrivons", "écrivez", "écrivent"],
+        imp: ["écrivais", "écrivais", "écrivait", "écrivions", "écriviez", "écrivaient"],
+        ex: { present: ["un message.", "发一条消息。"], passe: ["une lettre.", "写了一封信。"], imparfait: ["dans un carnet.", "以前常在手账里写。"] } },
+      { id: "choisir", inf: "choisir", zh: "选择", level: "A2", aux: "avoir", pp: "choisi", femThird: false,
+        pres: ["choisis", "choisis", "choisit", "choisissons", "choisissez", "choisissent"],
+        imp: ["choisissais", "choisissais", "choisissait", "choisissions", "choisissiez", "choisissaient"],
+        ex: { present: ["le menu.", "选套餐。"], passe: ["ce modèle.", "选了这款。"], imparfait: ["avec soin.", "当时挑得很仔细。"] } },
+      { id: "attendre", inf: "attendre", zh: "等待", level: "A2", aux: "avoir", pp: "attendu", femThird: true,
+        pres: ["attends", "attends", "attend", "attendons", "attendez", "attendent"],
+        imp: ["attendais", "attendais", "attendait", "attendions", "attendiez", "attendaient"],
+        ex: { present: ["le train.", "等火车。"], passe: ["dix minutes.", "等了十分钟。"], imparfait: ["devant la gare.", "当时在站前等着。"] } }
+    ];
+
+    const RAW_ES = [
+      { id: "ser", inf: "ser", zh: "是 / 本质", level: "A1", femThird: true,
+        pres: ["soy", "eres", "es", "somos", "sois", "son"],
+        past: ["fui", "fuiste", "fue", "fuimos", "fuisteis", "fueron"],
+        imp: ["era", "eras", "era", "éramos", "erais", "eran"],
+        ex: { present: ["de Madrid.", "是马德里人。"], passe: ["parte del equipo.", "曾是团队一员。"], imparfait: ["muy puntual.", "以前很守时。"] } },
+      { id: "estar", inf: "estar", zh: "在 / 状态", level: "A1", femThird: false,
+        pres: ["estoy", "estás", "está", "estamos", "estáis", "están"],
+        past: ["estuve", "estuviste", "estuvo", "estuvimos", "estuvisteis", "estuvieron"],
+        imp: ["estaba", "estabas", "estaba", "estábamos", "estabais", "estaban"],
+        ex: { present: ["en casa.", "在家。"], passe: ["en Sevilla ayer.", "昨天在塞维利亚。"], imparfait: ["en la oficina.", "当时在办公室。"] } },
+      { id: "tener", inf: "tener", zh: "有 / 拥有", level: "A1", femThird: true,
+        pres: ["tengo", "tienes", "tiene", "tenemos", "tenéis", "tienen"],
+        past: ["tuve", "tuviste", "tuvo", "tuvimos", "tuvisteis", "tuvieron"],
+        imp: ["tenía", "tenías", "tenía", "teníamos", "teníais", "tenían"],
+        ex: { present: ["tiempo hoy.", "今天有空。"], passe: ["una buena idea.", "有个好主意。"], imparfait: ["un perro.", "以前养过一只狗。"] } },
+      { id: "ir", inf: "ir", zh: "去", level: "A1", femThird: false,
+        pres: ["voy", "vas", "va", "vamos", "vais", "van"],
+        past: ["fui", "fuiste", "fue", "fuimos", "fuisteis", "fueron"],
+        imp: ["iba", "ibas", "iba", "íbamos", "ibais", "iban"],
+        ex: { present: ["al mercado.", "去市场。"], passe: ["al museo.", "去了博物馆。"], imparfait: ["a la playa.", "以前常去海滩。"] } },
+      { id: "hacer", inf: "hacer", zh: "做", level: "A1", femThird: true,
+        pres: ["hago", "haces", "hace", "hacemos", "hacéis", "hacen"],
+        past: ["hice", "hiciste", "hizo", "hicimos", "hicisteis", "hicieron"],
+        imp: ["hacía", "hacías", "hacía", "hacíamos", "hacíais", "hacían"],
+        ex: { present: ["deporte.", "做运动。"], passe: ["un pastel.", "做了个蛋糕。"], imparfait: ["café temprano.", "以前一大早就煮咖啡。"] } },
+      { id: "poder", inf: "poder", zh: "能够", level: "A1", femThird: false,
+        pres: ["puedo", "puedes", "puede", "podemos", "podéis", "pueden"],
+        past: ["pude", "pudiste", "pudo", "pudimos", "pudisteis", "pudieron"],
+        imp: ["podía", "podías", "podía", "podíamos", "podíais", "podían"],
+        ex: { present: ["venir mañana.", "明天能来。"], passe: ["terminar antes.", "提前完成了。"], imparfait: ["ver el mar.", "当时能望见海。"] } },
+      { id: "querer", inf: "querer", zh: "想要 / 爱", level: "A1", femThird: true,
+        pres: ["quiero", "quieres", "quiere", "queremos", "queréis", "quieren"],
+        past: ["quise", "quisiste", "quiso", "quisimos", "quisisteis", "quisieron"],
+        imp: ["quería", "querías", "quería", "queríamos", "queríais", "querían"],
+        ex: { present: ["un café.", "想要一杯咖啡。"], passe: ["probar algo nuevo.", "想试试新东西。"], imparfait: ["viajar más.", "以前想多去旅行。"] } },
+      { id: "decir", inf: "decir", zh: "说", level: "A1", femThird: false,
+        pres: ["digo", "dices", "dice", "decimos", "decís", "dicen"],
+        past: ["dije", "dijiste", "dijo", "dijimos", "dijisteis", "dijeron"],
+        imp: ["decía", "decías", "decía", "decíamos", "decíais", "decían"],
+        ex: { present: ["la verdad.", "说实话。"], passe: ["hola al entrar.", "进门时打了招呼。"], imparfait: ["siempre gracias.", "以前总说谢谢。"] } },
+      { id: "venir", inf: "venir", zh: "来", level: "A1", femThird: true,
+        pres: ["vengo", "vienes", "viene", "venimos", "venís", "vienen"],
+        past: ["vine", "viniste", "vino", "vinimos", "vinisteis", "vinieron"],
+        imp: ["venía", "venías", "venía", "veníamos", "veníais", "venían"],
+        ex: { present: ["en tren.", "坐火车来。"], passe: ["esta mañana.", "今早过来了。"], imparfait: ["cada verano.", "以前每年夏天都来。"] } },
+      { id: "hablar", inf: "hablar", zh: "说话", level: "A1", femThird: false,
+        pres: ["hablo", "hablas", "habla", "hablamos", "habláis", "hablan"],
+        past: ["hablé", "hablaste", "habló", "hablamos", "hablasteis", "hablaron"],
+        imp: ["hablaba", "hablabas", "hablaba", "hablábamos", "hablabais", "hablaban"],
+        ex: { present: ["español.", "说西班牙语。"], passe: ["con Ana ayer.", "昨天和安娜聊过。"], imparfait: ["muy despacio.", "当时说得很慢。"] } },
+      { id: "comer", inf: "comer", zh: "吃", level: "A1", femThird: true,
+        pres: ["como", "comes", "come", "comemos", "coméis", "comen"],
+        past: ["comí", "comiste", "comió", "comimos", "comisteis", "comieron"],
+        imp: ["comía", "comías", "comía", "comíamos", "comíais", "comían"],
+        ex: { present: ["a las dos.", "两点吃午饭。"], passe: ["paella ayer.", "昨天吃了海鲜饭。"], imparfait: ["en la terraza.", "以前常在露台吃。"] } },
+      { id: "vivir", inf: "vivir", zh: "居住", level: "A1", femThird: false,
+        pres: ["vivo", "vives", "vive", "vivimos", "vivís", "viven"],
+        past: ["viví", "viviste", "vivió", "vivimos", "vivisteis", "vivieron"],
+        imp: ["vivía", "vivías", "vivía", "vivíamos", "vivíais", "vivían"],
+        ex: { present: ["en Valencia.", "住在瓦伦西亚。"], passe: ["en Lima un año.", "在利马住过一年。"], imparfait: ["cerca del parque.", "以前住在公园附近。"] } },
+      { id: "beber", inf: "beber", zh: "喝", level: "A1", femThird: true,
+        pres: ["bebo", "bebes", "bebe", "bebemos", "bebéis", "beben"],
+        past: ["bebí", "bebiste", "bebió", "bebimos", "bebisteis", "bebieron"],
+        imp: ["bebía", "bebías", "bebía", "bebíamos", "bebíais", "bebían"],
+        ex: { present: ["té verde.", "喝绿茶。"], passe: ["zumo natural.", "喝了鲜榨果汁。"], imparfait: ["agua con gas.", "以前常喝气泡水。"] } },
+      { id: "tomar", inf: "tomar", zh: "拿 / 乘坐", level: "A1", femThird: false,
+        pres: ["tomo", "tomas", "toma", "tomamos", "tomáis", "toman"],
+        past: ["tomé", "tomaste", "tomó", "tomamos", "tomasteis", "tomaron"],
+        imp: ["tomaba", "tomabas", "tomaba", "tomábamos", "tomabais", "tomaban"],
+        ex: { present: ["el metro.", "坐地铁。"], passe: ["un taxi.", "打了出租车。"], imparfait: ["café sin azúcar.", "以前喝无糖咖啡。"] } },
+      { id: "saber", inf: "saber", zh: "知道", level: "A2", femThird: true,
+        pres: ["sé", "sabes", "sabe", "sabemos", "sabéis", "saben"],
+        past: ["supe", "supiste", "supo", "supimos", "supisteis", "supieron"],
+        imp: ["sabía", "sabías", "sabía", "sabíamos", "sabíais", "sabían"],
+        ex: { present: ["la respuesta.", "知道答案。"], passe: ["la noticia hoy.", "今天得知了消息。"], imparfait: ["nadar muy bien.", "以前很会游泳。"] } },
+      { id: "ver", inf: "ver", zh: "看见", level: "A2", femThird: false,
+        pres: ["veo", "ves", "ve", "vemos", "veis", "ven"],
+        past: ["vi", "viste", "vio", "vimos", "visteis", "vieron"],
+        imp: ["veía", "veías", "veía", "veíamos", "veíais", "veían"],
+        ex: { present: ["la película.", "看电影。"], passe: ["la exposición.", "看了这场展。"], imparfait: ["las estrellas.", "以前常看星星。"] } },
+      { id: "dar", inf: "dar", zh: "给", level: "A2", femThird: true,
+        pres: ["doy", "das", "da", "damos", "dais", "dan"],
+        past: ["di", "diste", "dio", "dimos", "disteis", "dieron"],
+        imp: ["daba", "dabas", "daba", "dábamos", "dabais", "daban"],
+        ex: { present: ["un paseo.", "去散步。"], passe: ["las gracias.", "表达了感谢。"], imparfait: ["clases de música.", "以前教音乐课。"] } },
+      { id: "poner", inf: "poner", zh: "放", level: "A2", femThird: false,
+        pres: ["pongo", "pones", "pone", "ponemos", "ponéis", "ponen"],
+        past: ["puse", "pusiste", "puso", "pusimos", "pusisteis", "pusieron"],
+        imp: ["ponía", "ponías", "ponía", "poníamos", "poníais", "ponían"],
+        ex: { present: ["la mesa.", "摆好餐具。"], passe: ["música suave.", "放了轻音乐。"], imparfait: ["flores aquí.", "以前常在这儿插花。"] } },
+      { id: "salir", inf: "salir", zh: "出去", level: "A2", femThird: true,
+        pres: ["salgo", "sales", "sale", "salimos", "salís", "salen"],
+        past: ["salí", "saliste", "salió", "salimos", "salisteis", "salieron"],
+        imp: ["salía", "salías", "salía", "salíamos", "salíais", "salían"],
+        ex: { present: ["esta noche.", "今晚出门。"], passe: ["del trabajo tarde.", "很晚才下班。"], imparfait: ["los sábados.", "以前每周六出门。"] } },
+      { id: "leer", inf: "leer", zh: "阅读", level: "A2", femThird: false,
+        pres: ["leo", "lees", "lee", "leemos", "leéis", "leen"],
+        past: ["leí", "leíste", "leyó", "leímos", "leísteis", "leyeron"],
+        imp: ["leía", "leías", "leía", "leíamos", "leíais", "leían"],
+        ex: { present: ["el periódico.", "看报纸。"], passe: ["esa novela.", "读了那本小说。"], imparfait: ["antes de dormir.", "以前睡前看书。"] } },
+      { id: "escribir", inf: "escribir", zh: "写", level: "A2", femThird: true,
+        pres: ["escribo", "escribes", "escribe", "escribimos", "escribís", "escriben"],
+        past: ["escribí", "escribiste", "escribió", "escribimos", "escribisteis", "escribieron"],
+        imp: ["escribía", "escribías", "escribía", "escribíamos", "escribíais", "escribían"],
+        ex: { present: ["un mensaje.", "发一条消息。"], passe: ["una carta.", "写了一封信。"], imparfait: ["en un diario.", "以前常写日记。"] } },
+      { id: "dormir", inf: "dormir", zh: "睡觉", level: "A2", femThird: false,
+        pres: ["duermo", "duermes", "duerme", "dormimos", "dormís", "duermen"],
+        past: ["dormí", "dormiste", "durmió", "dormimos", "dormisteis", "durmieron"],
+        imp: ["dormía", "dormías", "dormía", "dormíamos", "dormíais", "dormían"],
+        ex: { present: ["ocho horas.", "睡八小时。"], passe: ["muy bien ayer.", "昨晚睡得很香。"], imparfait: ["con calma.", "以前睡得很安稳。"] } },
+      { id: "pedir", inf: "pedir", zh: "点单 / 请求", level: "A2", femThird: true,
+        pres: ["pido", "pides", "pide", "pedimos", "pedís", "piden"],
+        past: ["pedí", "pediste", "pidió", "pedimos", "pedisteis", "pidieron"],
+        imp: ["pedía", "pedías", "pedía", "pedíamos", "pedíais", "pedían"],
+        ex: { present: ["la cuenta.", "买单。"], passe: ["dos tapas.", "点了两份小吃。"], imparfait: ["ayuda siempre.", "以前总会求助。"] } },
+      { id: "volver", inf: "volver", zh: "回来", level: "A2", femThird: false,
+        pres: ["vuelvo", "vuelves", "vuelve", "volvemos", "volvéis", "vuelven"],
+        past: ["volví", "volviste", "volvió", "volvimos", "volvisteis", "volvieron"],
+        imp: ["volvía", "volvías", "volvía", "volvíamos", "volvíais", "volvían"],
+        ex: { present: ["pronto.", "很快回来。"], passe: ["el domingo.", "周日回来了。"], imparfait: ["a pie siempre.", "以前总是走着回去。"] } }
+    ];
+
+    function startsWithVowel(str) {
+      return /^[aeéèêëiîïoôuùûüy]/i.test(str);
+    }
+    function joinPV(p, v) {
+      return p.endsWith("'") ? `${p}${v}` : `${p} ${v}`;
+    }
+
+    function buildFrVerb(spec) {
+      const pronouns = ["Je", "Tu", "Il / Elle", "Nous", "Vous", "Ils / Elles"];
+      const zhP = spec.femThird ? ZH_PRONOUNS_FR_F : ZH_PRONOUNS_FR_M;
+      const exP = ["Je", "Tu", spec.femThird ? "Elle" : "Il", "Nous", "Vous", "Ils"];
+
+      const buildSimple = (forms, key) => {
+        const [tail, zhTail] = spec.ex[key];
+        return forms.map((v, i) => {
+          const p = i === 0 && startsWithVowel(v) ? "J'" : pronouns[i];
+          const ep = i === 0 && startsWithVowel(v) ? "J'" : exP[i];
+          const spoken = joinPV(ep, v);
+          return { p, v, phrase: joinPV(p, v), spoken, ex: `${spoken} ${tail}`, zh: `${zhP[i]}${zhTail}` };
+        });
+      };
+
+      const buildPasse = () => {
+        const [tail, zhTail] = spec.ex.passe;
+        return pronouns.map((_, i) => {
+          if (spec.aux === "avoir") {
+            const v = `${AVOIR_AUX[i]} ${spec.pp}`;
+            const p = i === 0 ? "J'" : pronouns[i];
+            const ep = i === 0 ? "J'" : exP[i];
+            const spoken = joinPV(ep, v);
+            return { p, v, phrase: joinPV(p, v), spoken, ex: `${spoken} ${tail}`, zh: `${zhP[i]}${zhTail}` };
+          } else {
+            const suf = i < 3 ? "(e)" : "(e)s";
+            const v = `${ETRE_AUX[i]} ${spec.pp}${suf}`;
+            let agreePp = spec.pp;
+            if (i === 2 && spec.femThird) agreePp = `${spec.pp}e`;
+            else if (i >= 3) agreePp = `${spec.pp}s`;
+            const spoken = joinPV(exP[i], `${ETRE_AUX[i]} ${agreePp}`);
+            return { p: pronouns[i], v, phrase: joinPV(pronouns[i], v), spoken, ex: `${spoken} ${tail}`, zh: `${zhP[i]}${zhTail}` };
+          }
+        });
+      };
+
+      return {
+        id: spec.id, inf: spec.inf, zh: spec.zh, level: spec.level,
+        present: buildSimple(spec.pres, "present"),
+        passe: buildPasse(),
+        imparfait: buildSimple(spec.imp, "imparfait")
+      };
+    }
+
+    function buildEsVerb(spec) {
+      const pronouns = ["Yo", "Tú", "Él / Ella", "Nosotros", "Vosotros", "Ellos / Ellas"];
+      const zhP = spec.femThird ? ZH_PRONOUNS_ES_F : ZH_PRONOUNS_ES_M;
+      const exP = ["Yo", "Tú", spec.femThird ? "Ella" : "Él", "Nosotros", "Vosotros", "Ellos"];
+
+      const buildTense = (forms, key) => {
+        const [tail, zhTail] = spec.ex[key];
+        return forms.map((v, i) => {
+          const spoken = `${exP[i]} ${v}`;
+          return { p: pronouns[i], v, phrase: `${pronouns[i]} ${v}`, spoken, ex: `${spoken} ${tail}`, zh: `${zhP[i]}${zhTail}` };
+        });
+      };
+
+      return {
+        id: spec.id, inf: spec.inf, zh: spec.zh, level: spec.level,
+        present: buildTense(spec.pres, "present"),
+        passe: buildTense(spec.past, "passe"),
+        imparfait: buildTense(spec.imp, "imparfait")
+      };
+    }
+
+    const LANG_CONFIG = {
+      fr: {
+        label: "法语",
+        eudicLang: "fr",
+        speechLang: "fr-FR",
+        voicePrefix: /^fr([-_]|$)/i,
+        voiceLocale: /fr[-_]FR/i,
+        voiceNames: [/thomas/i, /am[eé]lie/i, /audrey/i, /aur[eé]lie/i, /denise/i, /henri/i, /google fran[cç]ais/i, /natural|neural|enhanced|premium/i],
+        pronouns: ["Je", "Tu", "Il / Elle", "Nous", "Vous", "Ils / Elles"],
+        pronounRing: ["Je", "Tu", "Il / Elle", "Nous", "Vous", "Ils / Elles"],
+        tenseShort: { present: "PRÉS", passe: "P.C.", imparfait: "IMP" },
+        tenseZh: { present: "现在时", passe: "复合过去", imparfait: "未完成" },
+        verbs: RAW_FR.map(buildFrVerb)
+      },
+      es: {
+        label: "西班牙语",
+        eudicLang: "es",
+        speechLang: "es-ES",
+        voicePrefix: /^es([-_]|$)/i,
+        voiceLocale: /es[-_]ES/i,
+        voiceNames: [/m[oó]nica/i, /jorge/i, /marisol/i, /elvira/i, /alvaro/i, /paulina/i, /google espa[nñ]ol/i, /natural|neural|enhanced|premium/i],
+        pronouns: ["Yo", "Tú", "Él / Ella", "Nosotros", "Vosotros", "Ellos / Ellas"],
+        pronounRing: ["Yo", "Tú", "Él / Ella", "Nosotros", "Vosotros", "Ellos"],
+        tenseShort: { present: "PRES", passe: "INDEF", imparfait: "IMP" },
+        tenseZh: { present: "现在时", passe: "简单过去", imparfait: "未完成" },
+        verbs: RAW_ES.map(buildEsVerb)
+      }
+    };
+
+    const CUSTOM_STORAGE_KEY = { fr: "conjugueur_custom_fr_v1", es: "conjugueur_custom_es_v1" };
+    const RAW_BASE = { fr: RAW_FR, es: RAW_ES };
+
+    function loadCustomRaw(lang) {
+      try {
+        const raw = localStorage.getItem(CUSTOM_STORAGE_KEY[lang]);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveCustomRaw(lang, list) {
+      try {
+        if (!list.length) localStorage.removeItem(CUSTOM_STORAGE_KEY[lang]);
+        else localStorage.setItem(CUSTOM_STORAGE_KEY[lang], JSON.stringify(list));
+      } catch (_) {}
+    }
+
+    function getMergedRaw(lang) {
+      const map = new Map();
+      RAW_BASE[lang].forEach((item) => map.set(item.id, item));
+      loadCustomRaw(lang).forEach((item) => map.set(item.id, item));
+      return Array.from(map.values());
+    }
+
+    function rebuildLangDeck(lang) {
+      const cfg = LANG_CONFIG[lang];
+      const builder = lang === "fr" ? buildFrVerb : buildEsVerb;
+      const merged = getMergedRaw(lang);
+      cfg.verbs = merged.map(builder);
+      cfg.verbMap = Object.fromEntries(cfg.verbs.map((v) => [v.id, v]));
+    }
+
+    rebuildLangDeck("fr");
+    rebuildLangDeck("es");
+
+    async function loadExternalDecks() {
+      const targets = [
+        ["fr", "./data/verbs-fr.json"],
+        ["es", "./data/verbs-es.json"]
+      ];
+      let updated = false;
+      await Promise.all(targets.map(async ([lang, url]) => {
+        try {
+          const res = await fetch(url, { cache: "no-cache" });
+          if (!res.ok) return;
+          const json = await res.json();
+          if (Array.isArray(json) && json.length > 0) {
+            RAW_BASE[lang] = json;
+            rebuildLangDeck(lang);
+            updated = true;
+          }
+        } catch (_) {
+          // file:// 或离线首次打开时无缝回退至内置词库
+        }
+      }));
+      if (updated) {
+        const list = getBankVerbs();
+        if (!list.some((v) => v.id === currentVerb)) currentVerb = list[0].id;
+        renderSheetBanks();
+        if (verbSheet.classList.contains("open")) renderSheet();
+        renderAll();
+      }
+    }
+
+    // 2. 瓷感机械触觉音效
+    let audioCtx = null;
+    let noiseBuffer = null;
+    let soundEnabled = true;
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const len = Math.floor(audioCtx.sampleRate * 0.04);
+        noiseBuffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+        const data = noiseBuffer.getChannelData(0);
+        for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.22));
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+    }
+
+    function playBurst(freq, dur, vol = 0.09) {
+      const now = audioCtx.currentTime;
+      const src = audioCtx.createBufferSource();
+      src.buffer = noiseBuffer;
+      const f = audioCtx.createBiquadFilter();
+      f.type = "bandpass";
+      f.frequency.setValueAtTime(freq, now);
+      f.Q.setValueAtTime(3.2, now);
+      const g = audioCtx.createGain();
+      g.gain.setValueAtTime(vol, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      src.connect(f); f.connect(g); g.connect(audioCtx.destination);
+      src.start(now); src.stop(now + dur + 0.005);
+    }
+
+    function playTick(pitch = 1) {
+      if (!soundEnabled) return;
+      initAudio();
+      const now = audioCtx.currentTime;
+      playBurst(2800 * pitch, 0.014, 0.09);
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(1040 * pitch, now);
+      osc.frequency.exponentialRampToValueAtTime(240, now + 0.02);
+      g.gain.setValueAtTime(0.14, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.024);
+      osc.connect(g); g.connect(audioCtx.destination);
+      osc.start(now); osc.stop(now + 0.026);
+    }
+
+    function playSwitch() {
+      if (!soundEnabled) return;
+      initAudio();
+      const now = audioCtx.currentTime;
+      playBurst(1800, 0.018, 0.1);
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(360, now);
+      osc.frequency.exponentialRampToValueAtTime(92, now + 0.036);
+      g.gain.setValueAtTime(0.18, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.042);
+      osc.connect(g); g.connect(audioCtx.destination);
+      osc.start(now); osc.stop(now + 0.045);
+    }
+
+    function playFlip(opening = true) {
+      if (!soundEnabled) return;
+      initAudio();
+      const now = audioCtx.currentTime;
+      playBurst(opening ? 2200 : 1400, 0.022, 0.11);
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(opening ? 760 : 460, now);
+      osc.frequency.exponentialRampToValueAtTime(opening ? 220 : 140, now + 0.035);
+      g.gain.setValueAtTime(0.14, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+      osc.connect(g); g.connect(audioCtx.destination);
+      osc.start(now); osc.stop(now + 0.045);
+    }
+
+    function playSuccess() {
+      if (!soundEnabled) return;
+      initAudio();
+      const now = audioCtx.currentTime;
+      [587.33, 783.99].forEach((freq, idx) => {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = "sine";
+        const t = now + idx * 0.055;
+        osc.frequency.setValueAtTime(freq, t);
+        g.gain.setValueAtTime(0.11, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.13);
+        osc.connect(g); g.connect(audioCtx.destination);
+        osc.start(t); osc.stop(t + 0.14);
+      });
+    }
+
+    function playMiss() {
+      if (!soundEnabled) return;
+      initAudio();
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(240, now);
+      osc.frequency.exponentialRampToValueAtTime(140, now + 0.12);
+      g.gain.setValueAtTime(0.15, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+      osc.connect(g); g.connect(audioCtx.destination);
+      osc.start(now); osc.stop(now + 0.15);
+    }
+
+    // 3. 法语助手 / 西语助手发音引擎 + 原生声库自动回退
+    const coinEq = document.getElementById("coinEq");
+    const readoutExample = document.getElementById("readoutExample");
+    const cwCenterBtn = document.getElementById("cwCenterBtn");
+    const audioCache = new Map();
+    let activeAudio = null;
+    let speechSeq = 0;
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      bytes.forEach((b) => { bin += String.fromCharCode(b); });
+      return btoa(bin);
+    }
+
+    function getEudicUrl(langCfg, text) {
+      return `https://api.frdic.com/api/v2/speech/speakweb?langid=${langCfg.eudicLang}&txt=${encodeURIComponent("QYN" + utf8ToBase64(text))}`;
+    }
+
+    function pickBestVoice(langCfg) {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const matching = voices.filter((v) => langCfg.voicePrefix.test(v.lang));
+      if (!matching.length) return null;
+      for (const re of langCfg.voiceNames) {
+        const hit = matching.find((v) => re.test(v.name) && langCfg.voiceLocale.test(v.lang));
+        if (hit) return hit;
+      }
+      return matching.find((v) => langCfg.voiceLocale.test(v.lang)) || matching[0];
+    }
+
+    function stopAudio() {
+      speechSeq++;
+      if (activeAudio) {
+        try { activeAudio.pause(); activeAudio.currentTime = 0; } catch (_) {}
+      }
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      setSpeakState(false, false);
+    }
+
+    function setSpeakState(active, isExample = false) {
+      coinEq.classList.toggle("speaking", active);
+      cwCenterBtn.classList.toggle("active-dot", active);
+      readoutExample.classList.toggle("reading", active && isExample);
+    }
+
+    function speakFallbackSystem(langCfg, text, seq, isExample) {
+      if (seq !== speechSeq) return;
+      if (!("speechSynthesis" in window)) {
+        setSpeakState(false, false);
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = langCfg.speechLang;
+      utter.rate = 0.9;
+      const voice = pickBestVoice(langCfg);
+      if (voice) utter.voice = voice;
+      setSpeakState(true, isExample);
+      utter.onend = () => { if (seq === speechSeq) setSpeakState(false, false); };
+      utter.onerror = () => { if (seq === speechSeq) setSpeakState(false, false); };
+      window.speechSynthesis.speak(utter);
+    }
+
+    function speakText(text, isExample = false) {
+      const langCfg = LANG_CONFIG[currentLang];
+      const seq = ++speechSeq;
+      if (activeAudio) {
+        try { activeAudio.pause(); activeAudio.currentTime = 0; } catch (_) {}
+      }
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+
+      const url = getEudicUrl(langCfg, text);
+      let audio = audioCache.get(url);
+      if (!audio) {
+        audio = new Audio();
+        audio.preload = "auto";
+        audio.src = url;
+        audioCache.set(url, audio);
+      } else {
+        try { audio.currentTime = 0; } catch (_) {}
+      }
+
+      activeAudio = audio;
+      let settled = false;
+      let started = false;
+      const fallback = () => {
+        if (settled || started || seq !== speechSeq) return;
+        settled = true;
+        speakFallbackSystem(langCfg, text, seq, isExample);
+      };
+      const timer = setTimeout(fallback, 2000);
+
+      audio.onplaying = () => {
+        if (seq !== speechSeq) return;
+        started = true; settled = true; clearTimeout(timer);
+        setSpeakState(true, isExample);
+      };
+      audio.onended = () => {
+        if (seq !== speechSeq) return;
+        clearTimeout(timer);
+        setSpeakState(false, false);
+      };
+      audio.onerror = () => { clearTimeout(timer); fallback(); };
+
+      setSpeakState(true, isExample);
+      const p = audio.play();
+      if (p && typeof p.catch === "function") p.catch(() => { clearTimeout(timer); fallback(); });
+    }
+
+    function speakCurrent(readExample = false) {
+      const entry = getLangCfg().verbMap[currentVerb][currentTense][currentIndex];
+      speakText(readExample ? entry.ex : entry.spoken, readExample);
+    }
+
+    // 4. 构建 60 点精密外环 SVG 与 6 个人称轨道站位（增大半径与字号）
+    const dialTicksSvg = document.getElementById("dialTicksSvg");
+    const dialArena = document.getElementById("dialArena");
+    const NS = "http://www.w3.org/2000/svg";
+
+    for (let i = 0; i < 60; i++) {
+      const deg = i * 6 - 90;
+      const rad = (deg * Math.PI) / 180;
+      const isMajor = i % 10 === 0;
+      const r = 97;
+      const cx = 107 + Math.cos(rad) * r;
+      const cy = 107 + Math.sin(rad) * r;
+      const dot = document.createElementNS(NS, "circle");
+      dot.setAttribute("cx", cx.toFixed(2));
+      dot.setAttribute("cy", cy.toFixed(2));
+      dot.setAttribute("r", isMajor ? "1.6" : "0.95");
+      dot.setAttribute("fill", isMajor ? "#8E8E96" : "#CFCFD6");
+      dialTicksSvg.appendChild(dot);
+    }
+
+    const pronounNodes = [0, 1, 2, 3, 4, 5].map((idx) => {
+      const deg = idx * 60 - 90;
+      const rad = (deg * Math.PI) / 180;
+      const rx = 126;
+      const ry = 117;
+      const x = 143 + Math.cos(rad) * rx;
+      const y = 131 + Math.sin(rad) * ry;
+      const el = document.createElement("span");
+      el.className = "pronoun-node";
+      el.style.left = `${x.toFixed(1)}px`;
+      el.style.top = `${y.toFixed(1)}px`;
+      el.addEventListener("click", () => {
+        if (challengeActive || idx === currentIndex) return;
+        setPronounIndex(idx, true, true);
+      });
+      dialArena.appendChild(el);
+      return el;
+    });
+
+    // 5. 状态管理
+    let currentLang = "fr";
+    let currentBank = "ALL";
+    let currentVerb = "etre";
+    let currentTense = "present";
+    let currentIndex = 0;
+    let orbitRotation = 0;
+    let tenseRotation = 0;
+    let langMenuOpen = false;
+
+    let maskEnabled = false;
+    let isRevealed = true;
+
+    let challengeActive = false;
+    let challengeFinished = false;
+    let challengeQueue = [];
+    let challengeResults = [];
+    let challengePos = 0;
+    let challengeCorrect = 0;
+    let challengeWrong = 0;
+    let challengeStreak = 0;
+    let challengeBestStreak = 0;
+    let missedItems = [];
+    let spinTimer = null;
+
+    const iosScreen = document.getElementById("iosScreen");
+    const langAnchor = document.getElementById("langAnchor");
+    const langTrigger = document.getElementById("langTrigger");
+    const langPopover = document.getElementById("langPopover");
+    const langLabel = document.getElementById("langLabel");
+    const maskBtn = document.getElementById("maskBtn");
+    const challengeBtn = document.getElementById("challengeBtn");
+    const soundBtn = document.getElementById("soundBtn");
+    const blindBar = document.getElementById("blindBar");
+    const blindNum = document.getElementById("blindNum");
+    const capsuleMeter = document.getElementById("capsuleMeter");
+    const blindStreak = document.getElementById("blindStreak");
+    const dialWell = document.getElementById("dialWell");
+    const prismAura = document.getElementById("prismAura");
+    const orbitArm = document.getElementById("orbitArm");
+    const coreCoin = document.getElementById("coreCoin");
+    const coinVerb = document.getElementById("coinVerb");
+    const backVerb = document.getElementById("backVerb");
+    const backTense = document.getElementById("backTense");
+    const primaryPhrase = document.getElementById("primaryPhrase");
+    const exampleFr = document.getElementById("exampleFr");
+    const exampleZh = document.getElementById("exampleZh");
+    const tenseOrbit = document.getElementById("tenseOrbit");
+    const tenseKnobText = document.getElementById("tenseKnobText");
+    const tenseKnobCode = document.getElementById("tenseKnobCode");
+    const bankCardVerb = document.getElementById("bankCardVerb");
+    const bankCardLevel = document.getElementById("bankCardLevel");
+    const blindDock = document.getElementById("blindDock");
+    const verbSheet = document.getElementById("verbSheet");
+    const sheetGrid = document.getElementById("sheetGrid");
+
+    function getLangCfg() { return LANG_CONFIG[currentLang]; }
+    function getBankVerbs() {
+      const list = getLangCfg().verbs;
+      return currentBank === "ALL" ? list : list.filter((v) => v.level === currentBank);
+    }
+    function isShutterActive() { return challengeActive || maskEnabled; }
+
+    // 6. 语言切换
+    function toggleLangMenu(forceState) {
+      langMenuOpen = typeof forceState === "boolean" ? forceState : !langMenuOpen;
+      langPopover.classList.toggle("open", langMenuOpen);
+      langTrigger.classList.toggle("open", langMenuOpen);
+      langTrigger.setAttribute("aria-expanded", String(langMenuOpen));
+    }
+
+    function switchLanguage(nextLang) {
+      if (nextLang === currentLang) { toggleLangMenu(false); return; }
+      playSwitch();
+      stopAudio();
+      if (challengeActive) exitChallenge();
+      verbSheet.classList.remove("open");
+
+      currentLang = nextLang;
+      const cfg = getLangCfg();
+      iosScreen.classList.toggle("lang-fr", nextLang === "fr");
+      iosScreen.classList.toggle("lang-es", nextLang === "es");
+      langLabel.textContent = cfg.label;
+
+      document.querySelectorAll(".lang-option").forEach((opt) => {
+        opt.classList.toggle("active", opt.dataset.lang === nextLang);
+      });
+
+      const list = getBankVerbs();
+      currentVerb = list[0].id;
+      currentTense = "present";
+      tenseRotation = 0;
+      if (isShutterActive()) isRevealed = false;
+
+      toggleLangMenu(false);
+      renderAll();
+    }
+
+    langTrigger.addEventListener("click", (e) => {
+      e.stopPropagation();
+      playSwitch();
+      toggleLangMenu();
+    });
+
+    document.querySelectorAll(".lang-option").forEach((opt) => {
+      opt.addEventListener("click", (e) => {
+        e.stopPropagation();
+        switchLanguage(opt.dataset.lang);
+      });
+    });
+
+    document.addEventListener("click", (e) => {
+      if (langMenuOpen && !langAnchor.contains(e.target)) toggleLangMenu(false);
+    });
+
+    function rotateOrbitToIndex(idx, instant = false) {
+      const targetMod = idx * 60;
+      const curMod = ((orbitRotation % 360) + 360) % 360;
+      let diff = targetMod - curMod;
+      if (diff > 180) diff -= 360;
+      if (diff < -180) diff += 360;
+      orbitRotation += diff;
+      orbitArm.classList.toggle("dragging", instant);
+      orbitArm.style.transform = `rotate(${orbitRotation}deg)`;
+      prismAura.style.transform = `rotate(${orbitRotation * 0.45}deg)`;
+    }
+
+    function setPronounIndex(idx, withSound = true, resetMask = true) {
+      const next = ((idx % 6) + 6) % 6;
+      const changed = next !== currentIndex;
+      if (changed && withSound) playTick(1 + (next - 2.5) * 0.03);
+      currentIndex = next;
+      if (changed && resetMask && isShutterActive()) isRevealed = false;
+      rotateOrbitToIndex(currentIndex, false);
+      renderAll();
+    }
+
+    function renderAll() {
+      const cfg = getLangCfg();
+      const verbObj = cfg.verbMap[currentVerb];
+      const entry = verbObj[currentTense][currentIndex];
+      const masked = isShutterActive() && !isRevealed;
+
+      pronounNodes.forEach((node, i) => {
+        node.textContent = cfg.pronounRing[i];
+        node.classList.toggle("active", i === currentIndex);
+      });
+
+      coreCoin.classList.toggle("masked", masked);
+      coinVerb.textContent = entry.v;
+      coinVerb.classList.toggle("compact", entry.v.length > 9);
+      backVerb.textContent = verbObj.inf;
+      backTense.textContent = cfg.tenseZh[currentTense];
+
+      if (masked) {
+        primaryPhrase.textContent = `${cfg.pronouns[currentIndex]}  —`;
+        exampleFr.textContent = `${verbObj.inf} · ${verbObj.zh.split(" / ")[0]}`;
+        exampleZh.textContent = cfg.tenseZh[currentTense];
+      } else {
+        primaryPhrase.textContent = entry.phrase;
+        exampleFr.textContent = entry.ex;
+        exampleZh.textContent = entry.zh;
+      }
+
+      tenseKnobText.textContent = cfg.tenseZh[currentTense];
+      tenseKnobCode.textContent = cfg.tenseShort[currentTense];
+      tenseOrbit.style.transform = `rotate(${tenseRotation}deg)`;
+
+      bankCardVerb.textContent = verbObj.inf;
+      bankCardLevel.textContent = currentBank;
+    }
+
+    function revealCard() {
+      if (!isShutterActive() || isRevealed || challengeFinished) return;
+      if (spinTimer && challengeActive) {
+        clearInterval(spinTimer);
+        spinTimer = null;
+        const target = challengeQueue[challengePos];
+        if (target) {
+          currentIndex = target.index;
+          rotateOrbitToIndex(currentIndex, false);
+        }
+      }
+      isRevealed = true;
+      playFlip(true);
+      renderAll();
+      speakCurrent(false);
+      if (challengeActive) renderBlindDock();
+    }
+
+    function closeCard() {
+      if (!isShutterActive() || !isRevealed || challengeActive) return;
+      isRevealed = false;
+      playFlip(false);
+      renderAll();
+    }
+
+    // 7. 圆形拨盘连续拖拽
+    let isDraggingDial = false;
+    let dragLastIdx = 0;
+
+    function angleToIndex(clientX, clientY) {
+      const rect = dialWell.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      let deg = (Math.atan2(clientY - cy, clientX - cx) * 180) / Math.PI + 90;
+      if (deg < 0) deg += 360;
+      return { deg, idx: Math.round(deg / 60) % 6 };
+    }
+
+    dialWell.addEventListener("pointerdown", (e) => {
+      if (challengeActive) return;
+      if (langMenuOpen) toggleLangMenu(false);
+      isDraggingDial = true;
+      dragLastIdx = currentIndex;
+      dialWell.setPointerCapture(e.pointerId);
+      const { deg, idx } = angleToIndex(e.clientX, e.clientY);
+      orbitArm.classList.add("dragging");
+      orbitRotation = deg;
+      orbitArm.style.transform = `rotate(${deg}deg)`;
+      prismAura.style.transform = `rotate(${deg * 0.45}deg)`;
+      if (idx !== dragLastIdx) {
+        dragLastIdx = idx;
+        currentIndex = idx;
+        playTick(1 + (idx - 2.5) * 0.03);
+        if (isShutterActive()) isRevealed = false;
+        renderAll();
+      }
+    });
+
+    dialWell.addEventListener("pointermove", (e) => {
+      if (!isDraggingDial || challengeActive) return;
+      const { deg, idx } = angleToIndex(e.clientX, e.clientY);
+      orbitRotation = deg;
+      orbitArm.style.transform = `rotate(${deg}deg)`;
+      prismAura.style.transform = `rotate(${deg * 0.45}deg)`;
+      if (idx !== dragLastIdx) {
+        dragLastIdx = idx;
+        currentIndex = idx;
+        playTick(1 + (idx - 2.5) * 0.03);
+        if (isShutterActive()) isRevealed = false;
+        renderAll();
+      }
+    });
+
+    function finishDialDrag() {
+      if (!isDraggingDial) return;
+      isDraggingDial = false;
+      rotateOrbitToIndex(currentIndex, false);
+    }
+    dialWell.addEventListener("pointerup", finishDialDrag);
+    dialWell.addEventListener("pointercancel", finishDialDrag);
+
+    let dialWheelLock = false;
+    dialArena.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      if (challengeActive || dialWheelLock) return;
+      dialWheelLock = true;
+      setPronounIndex(currentIndex + (e.deltaY > 0 ? 1 : -1), true, true);
+      setTimeout(() => { dialWheelLock = false; }, 90);
+    }, { passive: false });
+
+    // 8. 词库面板（动态级别筛选 + 本地 JSON 导入/导出）
+    const sheetBanksEl = document.getElementById("sheetBanks");
+    const toggleImportBtn = document.getElementById("toggleImportBtn");
+    const importPanel = document.getElementById("importPanel");
+    const importInput = document.getElementById("importInput");
+    const importStatus = document.getElementById("importStatus");
+    const resetCustomBtn = document.getElementById("resetCustomBtn");
+    let importOpen = false;
+
+    function getAvailableBanks() {
+      const levels = [];
+      getLangCfg().verbs.forEach((v) => {
+        if (v.level && !levels.includes(v.level)) levels.push(v.level);
+      });
+      return ["ALL", ...levels];
+    }
+
+    function renderSheetBanks() {
+      const banks = getAvailableBanks();
+      if (!banks.includes(currentBank)) currentBank = "ALL";
+      sheetBanksEl.innerHTML = "";
+      banks.forEach((b) => {
+        const btn = document.createElement("button");
+        btn.className = `sheet-bank-btn${b === currentBank ? " active" : ""}`;
+        btn.textContent = b;
+        btn.addEventListener("click", () => {
+          if (b === currentBank) return;
+          playSwitch();
+          currentBank = b;
+          const list = getBankVerbs();
+          if (!list.some((v) => v.id === currentVerb)) currentVerb = list[0].id;
+          if (isShutterActive()) isRevealed = false;
+          renderSheetBanks();
+          renderSheet();
+          renderAll();
+        });
+        sheetBanksEl.appendChild(btn);
+      });
+    }
+
+    function setImportMode(open) {
+      importOpen = open;
+      importPanel.classList.toggle("open", open);
+      sheetGrid.classList.toggle("hidden", open);
+      toggleImportBtn.classList.toggle("active", open);
+      resetCustomBtn.style.display = loadCustomRaw(currentLang).length > 0 ? "inline-block" : "none";
+      if (!open) {
+        importStatus.textContent = "";
+        importStatus.className = "import-status";
+      }
+    }
+
+    function validateRawVerb(item, lang) {
+      if (!item || typeof item !== "object") return false;
+      const hasCore = typeof item.id === "string" && typeof item.inf === "string" && typeof item.zh === "string" && typeof item.level === "string";
+      const hasPres = Array.isArray(item.pres) && item.pres.length === 6;
+      const hasImp = Array.isArray(item.imp) && item.imp.length === 6;
+      const hasEx = item.ex && Array.isArray(item.ex.present) && Array.isArray(item.ex.passe) && Array.isArray(item.ex.imparfait);
+      if (!hasCore || !hasPres || !hasImp || !hasEx) return false;
+      if (lang === "fr") return (item.aux === "avoir" || item.aux === "etre") && typeof item.pp === "string";
+      return Array.isArray(item.past) && item.past.length === 6;
+    }
+
+    function renderSheet() {
+      renderSheetBanks();
+      const list = getBankVerbs();
+      sheetGrid.innerHTML = "";
+      list.forEach((v) => {
+        const btn = document.createElement("button");
+        btn.className = `sheet-verb${v.id === currentVerb ? " active" : ""}`;
+        btn.innerHTML = `<span class="sv-fr">${v.inf}</span><span class="sv-zh">${v.zh.split(" / ")[0]}</span>`;
+        btn.addEventListener("click", () => {
+          playSwitch();
+          currentVerb = v.id;
+          if (isShutterActive()) isRevealed = false;
+          verbSheet.classList.remove("open");
+          setImportMode(false);
+          renderAll();
+        });
+        sheetGrid.appendChild(btn);
+      });
+    }
+
+    function openSheet() {
+      if (challengeActive) return;
+      if (langMenuOpen) toggleLangMenu(false);
+      playSwitch();
+      setImportMode(false);
+      renderSheet();
+      verbSheet.classList.add("open");
+    }
+
+    document.getElementById("openSheetBtn").addEventListener("click", openSheet);
+    document.getElementById("cwCatalogBtn").addEventListener("click", openSheet);
+    document.getElementById("closeSheetBtn").addEventListener("click", () => {
+      playSwitch();
+      verbSheet.classList.remove("open");
+      setImportMode(false);
+    });
+
+    toggleImportBtn.addEventListener("click", () => {
+      playSwitch();
+      setImportMode(!importOpen);
+    });
+
+    document.getElementById("fillTemplateBtn").addEventListener("click", () => {
+      playSwitch();
+      const sample = currentLang === "fr"
+        ? {
+            id: "comprendre", inf: "comprendre", zh: "理解", level: "A2", aux: "avoir", pp: "compris", femThird: false,
+            pres: ["comprends", "comprends", "comprend", "comprenons", "comprenez", "comprennent"],
+            imp: ["comprenais", "comprenais", "comprenait", "comprenions", "compreniez", "comprenaient"],
+            ex: { present: ["la question.", "听懂了这个问题。"], passe: ["tout de suite.", "马上就明白了。"], imparfait: ["très bien.", "当时理解得很清楚。"] }
+          }
+        : {
+            id: "entender", inf: "entender", zh: "理解", level: "A2", femThird: false,
+            pres: ["entiendo", "entiendes", "entiende", "entendemos", "entendéis", "entienden"],
+            past: ["entendí", "entendiste", "entendió", "entendimos", "entendisteis", "entendieron"],
+            imp: ["entendía", "entendías", "entendía", "entendíamos", "entendíais", "entendían"],
+            ex: { present: ["la idea.", "理解这个想法。"], passe: ["todo muy bien.", "全都听明白了。"], imparfait: ["el problema.", "当时明白问题所在。"] }
+          };
+      importInput.value = JSON.stringify(sample, null, 2);
+      importStatus.textContent = "已填入模板";
+      importStatus.className = "import-status";
+    });
+
+    document.getElementById("applyImportBtn").addEventListener("click", () => {
+      const rawText = importInput.value.trim();
+      if (!rawText) {
+        importStatus.textContent = "请先粘贴 JSON";
+        importStatus.className = "import-status err";
+        return;
+      }
+      try {
+        const parsed = JSON.parse(rawText);
+        const items = Array.isArray(parsed) ? parsed : [parsed];
+        const valid = items.filter((it) => validateRawVerb(it, currentLang));
+        if (!valid.length) {
+          importStatus.textContent = "字段不完整，请点「模板」对照";
+          importStatus.className = "import-status err";
+          return;
+        }
+        const map = new Map();
+        loadCustomRaw(currentLang).forEach((it) => map.set(it.id, it));
+        valid.forEach((it) => map.set(it.id, it));
+        saveCustomRaw(currentLang, Array.from(map.values()));
+        rebuildLangDeck(currentLang);
+        currentVerb = valid[0].id;
+        currentBank = "ALL";
+        if (isShutterActive()) isRevealed = false;
+        playSuccess();
+        importInput.value = "";
+        importStatus.textContent = `已导入 ${valid.length} 词`;
+        importStatus.className = "import-status ok";
+        resetCustomBtn.style.display = "inline-block";
+        renderSheet();
+        renderAll();
+      } catch (_) {
+        playMiss();
+        importStatus.textContent = "JSON 格式有误";
+        importStatus.className = "import-status err";
+      }
+    });
+
+    document.getElementById("exportDeckBtn").addEventListener("click", async () => {
+      playSwitch();
+      const jsonStr = JSON.stringify(getMergedRaw(currentLang), null, 2);
+      try {
+        await navigator.clipboard.writeText(jsonStr);
+        importStatus.textContent = "已复制完整词库 JSON";
+        importStatus.className = "import-status ok";
+      } catch (_) {
+        importInput.value = jsonStr;
+        importInput.select();
+        importStatus.textContent = "已填入文本框，可全选复制";
+        importStatus.className = "import-status";
+      }
+    });
+
+    resetCustomBtn.addEventListener("click", () => {
+      playSwitch();
+      saveCustomRaw(currentLang, []);
+      rebuildLangDeck(currentLang);
+      const list = getBankVerbs();
+      if (!list.some((v) => v.id === currentVerb)) currentVerb = list[0].id;
+      resetCustomBtn.style.display = "none";
+      importStatus.textContent = "已恢复默认词库";
+      importStatus.className = "import-status";
+      renderSheet();
+      renderAll();
+    });
+
+    // 9. Click-Wheel 与时态旋钮
+    function stepVerb(delta) {
+      if (challengeActive) return;
+      const list = getBankVerbs();
+      const idx = list.findIndex((v) => v.id === currentVerb);
+      const next = (idx + delta + list.length) % list.length;
+      playSwitch();
+      currentVerb = list[next].id;
+      if (isShutterActive()) isRevealed = false;
+      renderAll();
+    }
+
+    document.getElementById("cwPrevBtn").addEventListener("click", () => stepVerb(-1));
+    document.getElementById("cwNextBtn").addEventListener("click", () => stepVerb(1));
+    document.getElementById("cwSpeakExBtn").addEventListener("click", () => {
+      if (isShutterActive() && !isRevealed) revealCard();
+      else speakCurrent(true);
+    });
+    cwCenterBtn.addEventListener("click", () => {
+      if (isShutterActive() && !isRevealed) revealCard();
+      else speakCurrent(false);
+    });
+
+    document.getElementById("tenseKnob").addEventListener("click", () => {
+      if (challengeActive) return;
+      playSwitch();
+      const idx = (TENSE_KEYS.indexOf(currentTense) + 1) % TENSE_KEYS.length;
+      currentTense = TENSE_KEYS[idx];
+      tenseRotation += 120;
+      if (isShutterActive()) isRevealed = false;
+      renderAll();
+    });
+
+    document.getElementById("coreFlipStage").addEventListener("click", () => {
+      if (challengeFinished) return;
+      if (isShutterActive() && !isRevealed) revealCard();
+      else if (maskEnabled && !challengeActive) closeCard();
+      else speakCurrent(false);
+    });
+
+    document.getElementById("readoutPrimary").addEventListener("click", () => {
+      if (challengeFinished) return;
+      if (isShutterActive() && !isRevealed) revealCard();
+      else speakCurrent(false);
+    });
+
+    readoutExample.addEventListener("click", () => {
+      if (challengeFinished || (isShutterActive() && !isRevealed)) return;
+      speakCurrent(true);
+    });
+
+    // 9.5 均匀 7x11 圆形点阵数字 SVG 渲染器（等距圆点，无粘连）
+    const DOT_GLYPHS = {
+      "0": [
+        "..***..",
+        ".*...*.",
+        "*.....*",
+        "*....**",
+        "*...*.*",
+        "*..*..*",
+        "*.*...*",
+        "**....*",
+        "*.....*",
+        ".*...*.",
+        "..***.."
+      ],
+      "1": [
+        "..*..",
+        ".**..",
+        "*.*..",
+        "..*..",
+        "..*..",
+        "..*..",
+        "..*..",
+        "..*..",
+        "..*..",
+        "..*..",
+        "*****"
+      ],
+      "2": [
+        ".*****.",
+        "*.....*",
+        "......*",
+        "......*",
+        ".....*.",
+        "....*..",
+        "...*...",
+        "..*....",
+        ".*.....",
+        "*......",
+        "*******"
+      ],
+      "3": [
+        ".*****.",
+        "*.....*",
+        "......*",
+        "......*",
+        "......*",
+        "..****.",
+        "......*",
+        "......*",
+        "......*",
+        "*.....*",
+        ".*****."
+      ],
+      "4": [
+        "....*..",
+        "...**..",
+        "..*.*..",
+        ".*..*..",
+        "*...*..",
+        "*...*..",
+        "*******",
+        "....*..",
+        "....*..",
+        "....*..",
+        "....*.."
+      ],
+      "5": [
+        "*******",
+        "*......",
+        "*......",
+        "*......",
+        "******.",
+        "......*",
+        "......*",
+        "......*",
+        "......*",
+        "*.....*",
+        ".*****."
+      ],
+      "6": [
+        "..****.",
+        ".*.....",
+        "*......",
+        "*......",
+        "*.****.",
+        "**....*",
+        "*.....*",
+        "*.....*",
+        "*.....*",
+        ".*...*.",
+        "..***.."
+      ],
+      "7": [
+        "*******",
+        "......*",
+        ".....*.",
+        "....*..",
+        "....*..",
+        "...*...",
+        "...*...",
+        "..*....",
+        "..*....",
+        "..*....",
+        "..*...."
+      ],
+      "8": [
+        ".*****.",
+        "*.....*",
+        "*.....*",
+        "*.....*",
+        ".*...*.",
+        "..***..",
+        ".*...*.",
+        "*.....*",
+        "*.....*",
+        "*.....*",
+        ".*****."
+      ],
+      "9": [
+        "..***..",
+        ".*...*.",
+        "*.....*",
+        "*.....*",
+        "*.....*",
+        "*....**",
+        ".****.*",
+        "......*",
+        "......*",
+        ".....*.",
+        ".****.."
+      ]
+    };
+
+    function renderDotNum(val, size = "sm") {
+      const str = String(val);
+      const cell = 10;
+      const gap = 16;
+      const r = size === "lg" ? 3.55 : 3.85;
+      let cursorX = 0;
+      let circles = "";
+      for (let i = 0; i < str.length; i++) {
+        const g = DOT_GLYPHS[str[i]];
+        if (!g) continue;
+        if (i > 0) cursorX += gap;
+        const cols = g[0].length;
+        for (let row = 0; row < g.length; row++) {
+          for (let col = 0; col < cols; col++) {
+            if (g[row][col] === "*") {
+              const cx = cursorX + col * cell + cell / 2;
+              const cy = row * cell + cell / 2;
+              circles += `<circle cx="${cx}" cy="${cy}" r="${r}"/>`;
+            }
+          }
+        }
+        cursorX += cols * cell;
+      }
+      const w = Math.max(cell, cursorX);
+      const h = 11 * cell;
+      return `<svg class="dot-num" viewBox="0 0 ${w} ${h}" fill="currentColor" shape-rendering="geometricPrecision" aria-label="${str}">${circles}</svg>`;
+    }
+
+    // 10. 盲测挑战模式
+    function buildDeck(count = 10) {
+      const pool = [];
+      for (const v of getBankVerbs()) {
+        for (const tense of TENSE_KEYS) {
+          for (let index = 0; index < 6; index++) pool.push({ verb: v.id, tense, index });
+        }
+      }
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      return pool.slice(0, Math.min(count, pool.length));
+    }
+
+    function updateBlindBar() {
+      const total = challengeQueue.length || 1;
+      const pad = (n) => String(n).padStart(2, "0");
+      const cur = Math.min(challengePos + 1, total);
+      blindNum.innerHTML = `${renderDotNum(pad(challengeFinished ? total : cur), "sm")}<span class="dim">/</span><span class="dim">${renderDotNum(pad(total), "sm")}</span>`;
+      blindStreak.innerHTML = `STR <strong>${renderDotNum(challengeStreak, "sm")}</strong>`;
+
+      capsuleMeter.innerHTML = "";
+      for (let i = 0; i < total; i++) {
+        const pip = document.createElement("span");
+        pip.className = "cap-pip";
+        if (i < challengeResults.length) pip.classList.add(challengeResults[i] ? "pass" : "fail");
+        else if (!challengeFinished && i === challengePos) pip.classList.add("current");
+        capsuleMeter.appendChild(pip);
+      }
+    }
+
+    function renderBlindDock() {
+      if (!challengeActive) { blindDock.classList.remove("visible"); return; }
+      blindDock.classList.add("visible");
+      const cfg = getLangCfg();
+
+      if (challengeFinished) {
+        const total = challengeQueue.length;
+        const pct = Math.round((challengeCorrect / total) * 100);
+        const missedSectionHtml = missedItems.length > 0
+          ? `<div class="sum-missed">${missedItems.map((m) => `<span class="missed-tag">${cfg.verbMap[m.verb][m.tense][m.index].spoken}</span>`).join("")}</div>`
+          : "";
+
+        const btnHtml = missedItems.length > 0
+          ? `<div class="blind-action-row cols-2">
+               <button class="air-cta ceramic" id="retryBtn"><span class="cta-pip red"></span><span>错题复测</span><span style="display:inline-flex;align-items:center;gap:2px;line-height:1;">(${renderDotNum(missedItems.length, "sm")})</span></button>
+               <button class="air-cta obsidian" id="restartBtn"><span class="cta-pip orange"></span>再测一轮</button>
+             </div>`
+          : `<div class="blind-action-row cols-1">
+               <button class="air-cta obsidian" id="restartBtn"><span class="cta-pip orange"></span>再测一轮</button>
+             </div>`;
+
+        blindDock.innerHTML = `
+          <div class="blind-summary-stats">
+            <span class="sum-pct">${renderDotNum(pct, "lg")}<span class="sum-pct-unit">%</span></span>
+            <div class="sum-detail">
+              <div class="sum-detail-row"><strong>${renderDotNum(challengeCorrect, "sm")}</strong><span>/</span><span>${renderDotNum(total, "sm")}</span></div>
+              <div class="sum-detail-row"><span>MAX</span><strong>${renderDotNum(challengeBestStreak, "sm")}</strong></div>
+            </div>
+          </div>
+          ${missedSectionHtml}
+          ${btnHtml}
+        `;
+        if (missedItems.length > 0) {
+          document.getElementById("retryBtn").addEventListener("click", () => {
+            playSwitch();
+            startChallenge([...missedItems]);
+          });
+        }
+        document.getElementById("restartBtn").addEventListener("click", () => {
+          playSwitch();
+          startChallenge(buildDeck(10));
+        });
+        return;
+      }
+
+      const verbObj = cfg.verbMap[currentVerb];
+      const contextBar = `
+        <div class="blind-context-pill">
+          <span>${verbObj.inf} · ${verbObj.zh.split(" / ")[0]}</span>
+          <span>${cfg.tenseZh[currentTense]} · ${cfg.pronouns[currentIndex]}</span>
+        </div>
+      `;
+
+      if (!isRevealed) {
+        blindDock.innerHTML = `
+          ${contextBar}
+          <div class="blind-action-row cols-1">
+            <button class="air-cta obsidian" id="blindRevealBtn">
+              <span class="cta-pip orange"></span>翻牌揭晓
+            </button>
+          </div>
+        `;
+        document.getElementById("blindRevealBtn").addEventListener("click", revealCard);
+      } else {
+        blindDock.innerHTML = `
+          ${contextBar}
+          <div class="blind-action-row cols-2">
+            <button class="air-cta ceramic" id="blindMissBtn">
+              <span class="cta-pip red"></span>未记住
+            </button>
+            <button class="air-cta obsidian" id="blindPassBtn">
+              <span class="cta-pip green"></span>已掌握
+            </button>
+          </div>
+        `;
+        document.getElementById("blindMissBtn").addEventListener("click", () => gradeChallenge(false));
+        document.getElementById("blindPassBtn").addEventListener("click", () => gradeChallenge(true));
+      }
+    }
+
+    function spinToQuestion(q) {
+      if (spinTimer) { clearInterval(spinTimer); spinTimer = null; }
+      currentVerb = q.verb;
+      currentTense = q.tense;
+      tenseRotation = TENSE_KEYS.indexOf(currentTense) * 120;
+      isRevealed = false;
+
+      const steps = [];
+      let cur = currentIndex;
+      if (cur === q.index) {
+        steps.push((cur + 1) % 6, q.index);
+      } else {
+        let diff = (q.index - cur + 6) % 6;
+        const dir = diff <= 3 ? 1 : -1;
+        while (cur !== q.index) {
+          cur = (cur + dir + 6) % 6;
+          steps.push(cur);
+        }
+      }
+
+      renderAll();
+      updateBlindBar();
+      renderBlindDock();
+
+      let s = 0;
+      spinTimer = setInterval(() => {
+        if (s >= steps.length) { clearInterval(spinTimer); spinTimer = null; return; }
+        currentIndex = steps[s++];
+        playTick(0.96 + s * 0.04);
+        rotateOrbitToIndex(currentIndex, false);
+        renderAll();
+        renderBlindDock();
+      }, 75);
+    }
+
+    function startChallenge(deck) {
+      if (langMenuOpen) toggleLangMenu(false);
+      verbSheet.classList.remove("open");
+      challengeActive = true;
+      challengeFinished = false;
+      challengeQueue = deck;
+      challengeResults = [];
+      challengePos = 0;
+      challengeCorrect = 0;
+      challengeWrong = 0;
+      challengeStreak = 0;
+      challengeBestStreak = 0;
+      missedItems = [];
+
+      iosScreen.classList.add("in-challenge");
+      blindBar.classList.add("visible");
+      challengeBtn.classList.add("active-dark");
+      maskBtn.disabled = true;
+
+      spinToQuestion(challengeQueue[0]);
+    }
+
+    function exitChallenge() {
+      if (spinTimer) { clearInterval(spinTimer); spinTimer = null; }
+      challengeActive = false;
+      challengeFinished = false;
+
+      iosScreen.classList.remove("in-challenge");
+      blindBar.classList.remove("visible");
+      challengeBtn.classList.remove("active-dark");
+      maskBtn.disabled = false;
+
+      isRevealed = !maskEnabled;
+      renderBlindDock();
+      renderAll();
+    }
+
+    function gradeChallenge(passed) {
+      if (!challengeActive || !isRevealed || challengeFinished) return;
+      const q = challengeQueue[challengePos];
+      challengeResults.push(passed);
+      if (passed) {
+        challengeCorrect++;
+        challengeStreak++;
+        if (challengeStreak > challengeBestStreak) challengeBestStreak = challengeStreak;
+        playSuccess();
+      } else {
+        challengeWrong++;
+        challengeStreak = 0;
+        missedItems.push(q);
+        playMiss();
+      }
+      challengePos++;
+      if (challengePos >= challengeQueue.length) {
+        challengeFinished = true;
+        updateBlindBar();
+        renderBlindDock();
+      } else {
+        spinToQuestion(challengeQueue[challengePos]);
+      }
+    }
+
+    // 11. 顶部开关与快捷键
+    maskBtn.addEventListener("click", () => {
+      if (challengeActive) return;
+      maskEnabled = !maskEnabled;
+      isRevealed = !maskEnabled;
+      maskBtn.classList.toggle("active-dark", maskEnabled);
+      playFlip(!maskEnabled);
+      renderAll();
+    });
+
+    challengeBtn.addEventListener("click", () => {
+      playSwitch();
+      if (challengeActive) exitChallenge();
+      else startChallenge(buildDeck(10));
+    });
+
+    soundBtn.addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      soundBtn.classList.toggle("muted", !soundEnabled);
+      if (soundEnabled) playSwitch();
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.code === "Escape") {
+        verbSheet.classList.remove("open");
+        toggleLangMenu(false);
+      }
+      if (e.code === "Space" || e.code === "Enter") {
+        if (isShutterActive() && !isRevealed && !challengeFinished) {
+          e.preventDefault();
+          revealCard();
+        }
+      } else if (challengeActive && isRevealed && !challengeFinished) {
+        if (e.key === "1" || e.key === "ArrowLeft") { e.preventDefault(); gradeChallenge(false); }
+        else if (e.key === "2" || e.key === "ArrowRight") { e.preventDefault(); gradeChallenge(true); }
+      }
+    });
+
+    // 初始化
+    rotateOrbitToIndex(0, true);
+    renderSheetBanks();
+    renderAll();
+    loadExternalDecks();
+
+    // 注册 Service Worker，实现离线打开与类原生 App 缓存
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

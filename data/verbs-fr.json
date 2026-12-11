@@ -1,0 +1,938 @@
+[
+  {
+    "id": "etre",
+    "inf": "être",
+    "zh": "是 / 存在",
+    "level": "A1",
+    "aux": "avoir",
+    "pp": "été",
+    "femThird": true,
+    "pres": [
+      "suis",
+      "es",
+      "est",
+      "sommes",
+      "êtes",
+      "sont"
+    ],
+    "imp": [
+      "étais",
+      "étais",
+      "était",
+      "étions",
+      "étiez",
+      "étaient"
+    ],
+    "ex": {
+      "present": [
+        "à Paris.",
+        "在巴黎。"
+      ],
+      "passe": [
+        "à l'heure.",
+        "按时到了。"
+      ],
+      "imparfait": [
+        "au bureau.",
+        "当时在办公室。"
+      ]
+    }
+  },
+  {
+    "id": "avoir",
+    "inf": "avoir",
+    "zh": "有 / 拥有",
+    "level": "A1",
+    "aux": "avoir",
+    "pp": "eu",
+    "femThird": false,
+    "pres": [
+      "ai",
+      "as",
+      "a",
+      "avons",
+      "avez",
+      "ont"
+    ],
+    "imp": [
+      "avais",
+      "avais",
+      "avait",
+      "avions",
+      "aviez",
+      "avaient"
+    ],
+    "ex": {
+      "present": [
+        "le temps.",
+        "有时间。"
+      ],
+      "passe": [
+        "une idée.",
+        "想到了一个主意。"
+      ],
+      "imparfait": [
+        "un chat.",
+        "以前养过一只猫。"
+      ]
+    }
+  },
+  {
+    "id": "aller",
+    "inf": "aller",
+    "zh": "去",
+    "level": "A1",
+    "aux": "etre",
+    "pp": "allé",
+    "femThird": true,
+    "pres": [
+      "vais",
+      "vas",
+      "va",
+      "allons",
+      "allez",
+      "vont"
+    ],
+    "imp": [
+      "allais",
+      "allais",
+      "allait",
+      "allions",
+      "alliez",
+      "allaient"
+    ],
+    "ex": {
+      "present": [
+        "au marché.",
+        "去集市。"
+      ],
+      "passe": [
+        "au musée.",
+        "去了博物馆。"
+      ],
+      "imparfait": [
+        "à la mer.",
+        "以前常去海边。"
+      ]
+    }
+  },
+  {
+    "id": "faire",
+    "inf": "faire",
+    "zh": "做",
+    "level": "A1",
+    "aux": "avoir",
+    "pp": "fait",
+    "femThird": false,
+    "pres": [
+      "fais",
+      "fais",
+      "fait",
+      "faisons",
+      "faites",
+      "font"
+    ],
+    "imp": [
+      "faisais",
+      "faisais",
+      "faisait",
+      "faisions",
+      "faisiez",
+      "faisaient"
+    ],
+    "ex": {
+      "present": [
+        "du sport.",
+        "做运动。"
+      ],
+      "passe": [
+        "un gâteau.",
+        "做了个蛋糕。"
+      ],
+      "imparfait": [
+        "du vélo.",
+        "以前常骑车。"
+      ]
+    }
+  },
+  {
+    "id": "dire",
+    "inf": "dire",
+    "zh": "说",
+    "level": "A1",
+    "aux": "avoir",
+    "pp": "dit",
+    "femThird": true,
+    "pres": [
+      "dis",
+      "dis",
+      "dit",
+      "disons",
+      "dites",
+      "disent"
+    ],
+    "imp": [
+      "disais",
+      "disais",
+      "disait",
+      "disions",
+      "disiez",
+      "disaient"
+    ],
+    "ex": {
+      "present": [
+        "la vérité.",
+        "说实话。"
+      ],
+      "passe": [
+        "bonjour.",
+        "打了招呼。"
+      ],
+      "imparfait": [
+        "toujours merci.",
+        "以前总说谢谢。"
+      ]
+    }
+  },
+  {
+    "id": "pouvoir",
+    "inf": "pouvoir",
+    "zh": "能够",
+    "level": "A1",
+    "aux": "avoir",
+    "pp": "pu",
+    "femThird": false,
+    "pres": [
+      "peux",
+      "peux",
+      "peut",
+      "pouvons",
+      "pouvez",
+      "peuvent"
+    ],
+    "imp": [
+      "pouvais",
+      "pouvais",
+      "pouvait",
+      "pouvions",
+      "pouviez",
+      "pouvaient"
+    ],
+    "ex": {
+      "present": [
+        "venir demain.",
+        "明天能来。"
+      ],
+      "passe": [
+        "finir tôt.",
+        "提前完成了。"
+      ],
+      "imparfait": [
+        "rester ici.",
+        "当时能留在这儿。"
+      ]
+    }
+  },
+  {
+    "id": "vouloir",
+    "inf": "vouloir",
+    "zh": "想要",
+    "level": "A1",
+    "aux": "avoir",
+    "pp": "voulu",
+    "femThird": true,
+    "pres": [
+      "veux",
+      "veux",
+      "veut",
+      "voulons",
+      "voulez",
+      "veulent"
+    ],
+    "imp": [
+      "voulais",
+      "voulais",
+      "voulait",
+      "voulions",
+      "vouliez",
+      "voulaient"
+    ],
+    "ex": {
+      "present": [
+        "un café.",
+        "想要一杯咖啡。"
+      ],
+      "passe": [
+        "essayer.",
+        "当时想试一试。"
+      ],
+      "imparfait": [
+        "partir tôt.",
+        "当时想早点走。"
+      ]
+    }
+  },
+  {
+    "id": "venir",
+    "inf": "venir",
+    "zh": "来",
+    "level": "A1",
+    "aux": "etre",
+    "pp": "venu",
+    "femThird": false,
+    "pres": [
+      "viens",
+      "viens",
+      "vient",
+      "venons",
+      "venez",
+      "viennent"
+    ],
+    "imp": [
+      "venais",
+      "venais",
+      "venait",
+      "venions",
+      "veniez",
+      "venaient"
+    ],
+    "ex": {
+      "present": [
+        "en train.",
+        "坐火车来。"
+      ],
+      "passe": [
+        "ce matin.",
+        "今早过来了。"
+      ],
+      "imparfait": [
+        "chaque été.",
+        "以前每夏都来。"
+      ]
+    }
+  },
+  {
+    "id": "prendre",
+    "inf": "prendre",
+    "zh": "拿 / 乘坐",
+    "level": "A1",
+    "aux": "avoir",
+    "pp": "pris",
+    "femThird": true,
+    "pres": [
+      "prends",
+      "prends",
+      "prend",
+      "prenons",
+      "prenez",
+      "prennent"
+    ],
+    "imp": [
+      "prenais",
+      "prenais",
+      "prenait",
+      "prenions",
+      "preniez",
+      "prenaient"
+    ],
+    "ex": {
+      "present": [
+        "le métro.",
+        "坐地铁。"
+      ],
+      "passe": [
+        "un taxi.",
+        "打了出租车。"
+      ],
+      "imparfait": [
+        "le bus.",
+        "以前常坐公交。"
+      ]
+    }
+  },
+  {
+    "id": "parler",
+    "inf": "parler",
+    "zh": "说话",
+    "level": "A1",
+    "aux": "avoir",
+    "pp": "parlé",
+    "femThird": false,
+    "pres": [
+      "parle",
+      "parles",
+      "parle",
+      "parlons",
+      "parlez",
+      "parlent"
+    ],
+    "imp": [
+      "parlais",
+      "parlais",
+      "parlait",
+      "parlions",
+      "parliez",
+      "parlaient"
+    ],
+    "ex": {
+      "present": [
+        "français.",
+        "说法语。"
+      ],
+      "passe": [
+        "avec Paul.",
+        "和保罗聊过了。"
+      ],
+      "imparfait": [
+        "très vite.",
+        "当时说得很快。"
+      ]
+    }
+  },
+  {
+    "id": "aimer",
+    "inf": "aimer",
+    "zh": "喜欢",
+    "level": "A1",
+    "aux": "avoir",
+    "pp": "aimé",
+    "femThird": true,
+    "pres": [
+      "aime",
+      "aimes",
+      "aime",
+      "aimons",
+      "aimez",
+      "aiment"
+    ],
+    "imp": [
+      "aimais",
+      "aimais",
+      "aimait",
+      "aimions",
+      "aimiez",
+      "aimaient"
+    ],
+    "ex": {
+      "present": [
+        "ce quartier.",
+        "喜欢这个街区。"
+      ],
+      "passe": [
+        "ce film.",
+        "喜欢这部电影。"
+      ],
+      "imparfait": [
+        "le jazz.",
+        "以前爱听爵士。"
+      ]
+    }
+  },
+  {
+    "id": "manger",
+    "inf": "manger",
+    "zh": "吃",
+    "level": "A1",
+    "aux": "avoir",
+    "pp": "mangé",
+    "femThird": false,
+    "pres": [
+      "mange",
+      "manges",
+      "mange",
+      "mangeons",
+      "mangez",
+      "mangent"
+    ],
+    "imp": [
+      "mangeais",
+      "mangeais",
+      "mangeait",
+      "mangions",
+      "mangiez",
+      "mangeaient"
+    ],
+    "ex": {
+      "present": [
+        "au calme.",
+        "安静地吃饭。"
+      ],
+      "passe": [
+        "des crêpes.",
+        "吃了可丽饼。"
+      ],
+      "imparfait": [
+        "ensemble.",
+        "当时一起吃饭。"
+      ]
+    }
+  },
+  {
+    "id": "finir",
+    "inf": "finir",
+    "zh": "完成",
+    "level": "A1",
+    "aux": "avoir",
+    "pp": "fini",
+    "femThird": true,
+    "pres": [
+      "finis",
+      "finis",
+      "finit",
+      "finissons",
+      "finissez",
+      "finissent"
+    ],
+    "imp": [
+      "finissais",
+      "finissais",
+      "finissait",
+      "finissions",
+      "finissiez",
+      "finissaient"
+    ],
+    "ex": {
+      "present": [
+        "à midi.",
+        "中午结束。"
+      ],
+      "passe": [
+        "le projet.",
+        "完成了项目。"
+      ],
+      "imparfait": [
+        "tard le soir.",
+        "以前很晚收工。"
+      ]
+    }
+  },
+  {
+    "id": "boire",
+    "inf": "boire",
+    "zh": "喝",
+    "level": "A1",
+    "aux": "avoir",
+    "pp": "bu",
+    "femThird": false,
+    "pres": [
+      "bois",
+      "bois",
+      "boit",
+      "buvons",
+      "buvez",
+      "boivent"
+    ],
+    "imp": [
+      "buvais",
+      "buvais",
+      "buvait",
+      "buvions",
+      "buviez",
+      "buvaient"
+    ],
+    "ex": {
+      "present": [
+        "du thé.",
+        "喝茶。"
+      ],
+      "passe": [
+        "un jus frais.",
+        "喝了鲜果汁。"
+      ],
+      "imparfait": [
+        "du cacao.",
+        "以前常喝热可可。"
+      ]
+    }
+  },
+  {
+    "id": "savoir",
+    "inf": "savoir",
+    "zh": "知道",
+    "level": "A2",
+    "aux": "avoir",
+    "pp": "su",
+    "femThird": true,
+    "pres": [
+      "sais",
+      "sais",
+      "sait",
+      "savons",
+      "savez",
+      "savent"
+    ],
+    "imp": [
+      "savais",
+      "savais",
+      "savait",
+      "savions",
+      "saviez",
+      "savaient"
+    ],
+    "ex": {
+      "present": [
+        "la réponse.",
+        "知道答案。"
+      ],
+      "passe": [
+        "la nouvelle.",
+        "得知了消息。"
+      ],
+      "imparfait": [
+        "nager tôt.",
+        "很小就会游泳。"
+      ]
+    }
+  },
+  {
+    "id": "devoir",
+    "inf": "devoir",
+    "zh": "必须",
+    "level": "A2",
+    "aux": "avoir",
+    "pp": "dû",
+    "femThird": false,
+    "pres": [
+      "dois",
+      "dois",
+      "doit",
+      "devons",
+      "devez",
+      "doivent"
+    ],
+    "imp": [
+      "devais",
+      "devais",
+      "devait",
+      "devions",
+      "deviez",
+      "devaient"
+    ],
+    "ex": {
+      "present": [
+        "partir tôt.",
+        "得早点出发。"
+      ],
+      "passe": [
+        "changer de plan.",
+        "临时改了计划。"
+      ],
+      "imparfait": [
+        "travailler tard.",
+        "当时常加班。"
+      ]
+    }
+  },
+  {
+    "id": "voir",
+    "inf": "voir",
+    "zh": "看见",
+    "level": "A2",
+    "aux": "avoir",
+    "pp": "vu",
+    "femThird": true,
+    "pres": [
+      "vois",
+      "vois",
+      "voit",
+      "voyons",
+      "voyez",
+      "voient"
+    ],
+    "imp": [
+      "voyais",
+      "voyais",
+      "voyait",
+      "voyions",
+      "voyiez",
+      "voyaient"
+    ],
+    "ex": {
+      "present": [
+        "la mer.",
+        "能看见海。"
+      ],
+      "passe": [
+        "l'exposition.",
+        "看了这场展。"
+      ],
+      "imparfait": [
+        "souvent Claire.",
+        "以前常见克莱尔。"
+      ]
+    }
+  },
+  {
+    "id": "partir",
+    "inf": "partir",
+    "zh": "出发",
+    "level": "A2",
+    "aux": "etre",
+    "pp": "parti",
+    "femThird": true,
+    "pres": [
+      "pars",
+      "pars",
+      "part",
+      "partons",
+      "partez",
+      "partent"
+    ],
+    "imp": [
+      "partais",
+      "partais",
+      "partait",
+      "partions",
+      "partiez",
+      "partaient"
+    ],
+    "ex": {
+      "present": [
+        "à huit heures.",
+        "八点出发。"
+      ],
+      "passe": [
+        "en voyage.",
+        "去旅行了。"
+      ],
+      "imparfait": [
+        "en vacances.",
+        "当时正要去度假。"
+      ]
+    }
+  },
+  {
+    "id": "sortir",
+    "inf": "sortir",
+    "zh": "出去",
+    "level": "A2",
+    "aux": "etre",
+    "pp": "sorti",
+    "femThird": false,
+    "pres": [
+      "sors",
+      "sors",
+      "sort",
+      "sortons",
+      "sortez",
+      "sortent"
+    ],
+    "imp": [
+      "sortais",
+      "sortais",
+      "sortait",
+      "sortions",
+      "sortiez",
+      "sortaient"
+    ],
+    "ex": {
+      "present": [
+        "ce soir.",
+        "今晚出门。"
+      ],
+      "passe": [
+        "du bureau.",
+        "离开办公室了。"
+      ],
+      "imparfait": [
+        "chaque samedi.",
+        "以前每逢周六出门。"
+      ]
+    }
+  },
+  {
+    "id": "mettre",
+    "inf": "mettre",
+    "zh": "放 / 穿",
+    "level": "A2",
+    "aux": "avoir",
+    "pp": "mis",
+    "femThird": true,
+    "pres": [
+      "mets",
+      "mets",
+      "met",
+      "mettons",
+      "mettez",
+      "mettent"
+    ],
+    "imp": [
+      "mettais",
+      "mettais",
+      "mettait",
+      "mettions",
+      "mettiez",
+      "mettaient"
+    ],
+    "ex": {
+      "present": [
+        "la table.",
+        "摆好餐具。"
+      ],
+      "passe": [
+        "un manteau.",
+        "穿了大衣。"
+      ],
+      "imparfait": [
+        "un chapeau.",
+        "以前总戴帽子。"
+      ]
+    }
+  },
+  {
+    "id": "lire",
+    "inf": "lire",
+    "zh": "阅读",
+    "level": "A2",
+    "aux": "avoir",
+    "pp": "lu",
+    "femThird": false,
+    "pres": [
+      "lis",
+      "lis",
+      "lit",
+      "lisons",
+      "lisez",
+      "lisent"
+    ],
+    "imp": [
+      "lisais",
+      "lisais",
+      "lisait",
+      "lisions",
+      "lisiez",
+      "lisaient"
+    ],
+    "ex": {
+      "present": [
+        "le journal.",
+        "看报纸。"
+      ],
+      "passe": [
+        "ce roman.",
+        "读了这本小说。"
+      ],
+      "imparfait": [
+        "le soir.",
+        "以前睡前看书。"
+      ]
+    }
+  },
+  {
+    "id": "ecrire",
+    "inf": "écrire",
+    "zh": "写",
+    "level": "A2",
+    "aux": "avoir",
+    "pp": "écrit",
+    "femThird": true,
+    "pres": [
+      "écris",
+      "écris",
+      "écrit",
+      "écrivons",
+      "écrivez",
+      "écrivent"
+    ],
+    "imp": [
+      "écrivais",
+      "écrivais",
+      "écrivait",
+      "écrivions",
+      "écriviez",
+      "écrivaient"
+    ],
+    "ex": {
+      "present": [
+        "un message.",
+        "发一条消息。"
+      ],
+      "passe": [
+        "une lettre.",
+        "写了一封信。"
+      ],
+      "imparfait": [
+        "dans un carnet.",
+        "以前常在手账里写。"
+      ]
+    }
+  },
+  {
+    "id": "choisir",
+    "inf": "choisir",
+    "zh": "选择",
+    "level": "A2",
+    "aux": "avoir",
+    "pp": "choisi",
+    "femThird": false,
+    "pres": [
+      "choisis",
+      "choisis",
+      "choisit",
+      "choisissons",
+      "choisissez",
+      "choisissent"
+    ],
+    "imp": [
+      "choisissais",
+      "choisissais",
+      "choisissait",
+      "choisissions",
+      "choisissiez",
+      "choisissaient"
+    ],
+    "ex": {
+      "present": [
+        "le menu.",
+        "选套餐。"
+      ],
+      "passe": [
+        "ce modèle.",
+        "选了这款。"
+      ],
+      "imparfait": [
+        "avec soin.",
+        "当时挑得很仔细。"
+      ]
+    }
+  },
+  {
+    "id": "attendre",
+    "inf": "attendre",
+    "zh": "等待",
+    "level": "A2",
+    "aux": "avoir",
+    "pp": "attendu",
+    "femThird": true,
+    "pres": [
+      "attends",
+      "attends",
+      "attend",
+      "attendons",
+      "attendez",
+      "attendent"
+    ],
+    "imp": [
+      "attendais",
+      "attendais",
+      "attendait",
+      "attendions",
+      "attendiez",
+      "attendaient"
+    ],
+    "ex": {
+      "present": [
+        "le train.",
+        "等火车。"
+      ],
+      "passe": [
+        "dix minutes.",
+        "等了十分钟。"
+      ],
+      "imparfait": [
+        "devant la gare.",
+        "当时在站前等着。"
+      ]
+    }
+  }
+]

@@ -1,0 +1,1082 @@
+[
+  {
+    "id": "ser",
+    "inf": "ser",
+    "zh": "是 / 本质",
+    "level": "A1",
+    "femThird": true,
+    "pres": [
+      "soy",
+      "eres",
+      "es",
+      "somos",
+      "sois",
+      "son"
+    ],
+    "past": [
+      "fui",
+      "fuiste",
+      "fue",
+      "fuimos",
+      "fuisteis",
+      "fueron"
+    ],
+    "imp": [
+      "era",
+      "eras",
+      "era",
+      "éramos",
+      "erais",
+      "eran"
+    ],
+    "ex": {
+      "present": [
+        "de Madrid.",
+        "是马德里人。"
+      ],
+      "passe": [
+        "parte del equipo.",
+        "曾是团队一员。"
+      ],
+      "imparfait": [
+        "muy puntual.",
+        "以前很守时。"
+      ]
+    }
+  },
+  {
+    "id": "estar",
+    "inf": "estar",
+    "zh": "在 / 状态",
+    "level": "A1",
+    "femThird": false,
+    "pres": [
+      "estoy",
+      "estás",
+      "está",
+      "estamos",
+      "estáis",
+      "están"
+    ],
+    "past": [
+      "estuve",
+      "estuviste",
+      "estuvo",
+      "estuvimos",
+      "estuvisteis",
+      "estuvieron"
+    ],
+    "imp": [
+      "estaba",
+      "estabas",
+      "estaba",
+      "estábamos",
+      "estabais",
+      "estaban"
+    ],
+    "ex": {
+      "present": [
+        "en casa.",
+        "在家。"
+      ],
+      "passe": [
+        "en Sevilla ayer.",
+        "昨天在塞维利亚。"
+      ],
+      "imparfait": [
+        "en la oficina.",
+        "当时在办公室。"
+      ]
+    }
+  },
+  {
+    "id": "tener",
+    "inf": "tener",
+    "zh": "有 / 拥有",
+    "level": "A1",
+    "femThird": true,
+    "pres": [
+      "tengo",
+      "tienes",
+      "tiene",
+      "tenemos",
+      "tenéis",
+      "tienen"
+    ],
+    "past": [
+      "tuve",
+      "tuviste",
+      "tuvo",
+      "tuvimos",
+      "tuvisteis",
+      "tuvieron"
+    ],
+    "imp": [
+      "tenía",
+      "tenías",
+      "tenía",
+      "teníamos",
+      "teníais",
+      "tenían"
+    ],
+    "ex": {
+      "present": [
+        "tiempo hoy.",
+        "今天有空。"
+      ],
+      "passe": [
+        "una buena idea.",
+        "有个好主意。"
+      ],
+      "imparfait": [
+        "un perro.",
+        "以前养过一只狗。"
+      ]
+    }
+  },
+  {
+    "id": "ir",
+    "inf": "ir",
+    "zh": "去",
+    "level": "A1",
+    "femThird": false,
+    "pres": [
+      "voy",
+      "vas",
+      "va",
+      "vamos",
+      "vais",
+      "van"
+    ],
+    "past": [
+      "fui",
+      "fuiste",
+      "fue",
+      "fuimos",
+      "fuisteis",
+      "fueron"
+    ],
+    "imp": [
+      "iba",
+      "ibas",
+      "iba",
+      "íbamos",
+      "ibais",
+      "iban"
+    ],
+    "ex": {
+      "present": [
+        "al mercado.",
+        "去市场。"
+      ],
+      "passe": [
+        "al museo.",
+        "去了博物馆。"
+      ],
+      "imparfait": [
+        "a la playa.",
+        "以前常去海滩。"
+      ]
+    }
+  },
+  {
+    "id": "hacer",
+    "inf": "hacer",
+    "zh": "做",
+    "level": "A1",
+    "femThird": true,
+    "pres": [
+      "hago",
+      "haces",
+      "hace",
+      "hacemos",
+      "hacéis",
+      "hacen"
+    ],
+    "past": [
+      "hice",
+      "hiciste",
+      "hizo",
+      "hicimos",
+      "hicisteis",
+      "hicieron"
+    ],
+    "imp": [
+      "hacía",
+      "hacías",
+      "hacía",
+      "hacíamos",
+      "hacíais",
+      "hacían"
+    ],
+    "ex": {
+      "present": [
+        "deporte.",
+        "做运动。"
+      ],
+      "passe": [
+        "un pastel.",
+        "做了个蛋糕。"
+      ],
+      "imparfait": [
+        "café temprano.",
+        "以前一大早就煮咖啡。"
+      ]
+    }
+  },
+  {
+    "id": "poder",
+    "inf": "poder",
+    "zh": "能够",
+    "level": "A1",
+    "femThird": false,
+    "pres": [
+      "puedo",
+      "puedes",
+      "puede",
+      "podemos",
+      "podéis",
+      "pueden"
+    ],
+    "past": [
+      "pude",
+      "pudiste",
+      "pudo",
+      "pudimos",
+      "pudisteis",
+      "pudieron"
+    ],
+    "imp": [
+      "podía",
+      "podías",
+      "podía",
+      "podíamos",
+      "podíais",
+      "podían"
+    ],
+    "ex": {
+      "present": [
+        "venir mañana.",
+        "明天能来。"
+      ],
+      "passe": [
+        "terminar antes.",
+        "提前完成了。"
+      ],
+      "imparfait": [
+        "ver el mar.",
+        "当时能望见海。"
+      ]
+    }
+  },
+  {
+    "id": "querer",
+    "inf": "querer",
+    "zh": "想要 / 爱",
+    "level": "A1",
+    "femThird": true,
+    "pres": [
+      "quiero",
+      "quieres",
+      "quiere",
+      "queremos",
+      "queréis",
+      "quieren"
+    ],
+    "past": [
+      "quise",
+      "quisiste",
+      "quiso",
+      "quisimos",
+      "quisisteis",
+      "quisieron"
+    ],
+    "imp": [
+      "quería",
+      "querías",
+      "quería",
+      "queríamos",
+      "queríais",
+      "querían"
+    ],
+    "ex": {
+      "present": [
+        "un café.",
+        "想要一杯咖啡。"
+      ],
+      "passe": [
+        "probar algo nuevo.",
+        "想试试新东西。"
+      ],
+      "imparfait": [
+        "viajar más.",
+        "以前想多去旅行。"
+      ]
+    }
+  },
+  {
+    "id": "decir",
+    "inf": "decir",
+    "zh": "说",
+    "level": "A1",
+    "femThird": false,
+    "pres": [
+      "digo",
+      "dices",
+      "dice",
+      "decimos",
+      "decís",
+      "dicen"
+    ],
+    "past": [
+      "dije",
+      "dijiste",
+      "dijo",
+      "dijimos",
+      "dijisteis",
+      "dijeron"
+    ],
+    "imp": [
+      "decía",
+      "decías",
+      "decía",
+      "decíamos",
+      "decíais",
+      "decían"
+    ],
+    "ex": {
+      "present": [
+        "la verdad.",
+        "说实话。"
+      ],
+      "passe": [
+        "hola al entrar.",
+        "进门时打了招呼。"
+      ],
+      "imparfait": [
+        "siempre gracias.",
+        "以前总说谢谢。"
+      ]
+    }
+  },
+  {
+    "id": "venir",
+    "inf": "venir",
+    "zh": "来",
+    "level": "A1",
+    "femThird": true,
+    "pres": [
+      "vengo",
+      "vienes",
+      "viene",
+      "venimos",
+      "venís",
+      "vienen"
+    ],
+    "past": [
+      "vine",
+      "viniste",
+      "vino",
+      "vinimos",
+      "vinisteis",
+      "vinieron"
+    ],
+    "imp": [
+      "venía",
+      "venías",
+      "venía",
+      "veníamos",
+      "veníais",
+      "venían"
+    ],
+    "ex": {
+      "present": [
+        "en tren.",
+        "坐火车来。"
+      ],
+      "passe": [
+        "esta mañana.",
+        "今早过来了。"
+      ],
+      "imparfait": [
+        "cada verano.",
+        "以前每年夏天都来。"
+      ]
+    }
+  },
+  {
+    "id": "hablar",
+    "inf": "hablar",
+    "zh": "说话",
+    "level": "A1",
+    "femThird": false,
+    "pres": [
+      "hablo",
+      "hablas",
+      "habla",
+      "hablamos",
+      "habláis",
+      "hablan"
+    ],
+    "past": [
+      "hablé",
+      "hablaste",
+      "habló",
+      "hablamos",
+      "hablasteis",
+      "hablaron"
+    ],
+    "imp": [
+      "hablaba",
+      "hablabas",
+      "hablaba",
+      "hablábamos",
+      "hablabais",
+      "hablaban"
+    ],
+    "ex": {
+      "present": [
+        "español.",
+        "说西班牙语。"
+      ],
+      "passe": [
+        "con Ana ayer.",
+        "昨天和安娜聊过。"
+      ],
+      "imparfait": [
+        "muy despacio.",
+        "当时说得很慢。"
+      ]
+    }
+  },
+  {
+    "id": "comer",
+    "inf": "comer",
+    "zh": "吃",
+    "level": "A1",
+    "femThird": true,
+    "pres": [
+      "como",
+      "comes",
+      "come",
+      "comemos",
+      "coméis",
+      "comen"
+    ],
+    "past": [
+      "comí",
+      "comiste",
+      "comió",
+      "comimos",
+      "comisteis",
+      "comieron"
+    ],
+    "imp": [
+      "comía",
+      "comías",
+      "comía",
+      "comíamos",
+      "comíais",
+      "comían"
+    ],
+    "ex": {
+      "present": [
+        "a las dos.",
+        "两点吃午饭。"
+      ],
+      "passe": [
+        "paella ayer.",
+        "昨天吃了海鲜饭。"
+      ],
+      "imparfait": [
+        "en la terraza.",
+        "以前常在露台吃。"
+      ]
+    }
+  },
+  {
+    "id": "vivir",
+    "inf": "vivir",
+    "zh": "居住",
+    "level": "A1",
+    "femThird": false,
+    "pres": [
+      "vivo",
+      "vives",
+      "vive",
+      "vivimos",
+      "vivís",
+      "viven"
+    ],
+    "past": [
+      "viví",
+      "viviste",
+      "vivió",
+      "vivimos",
+      "vivisteis",
+      "vivieron"
+    ],
+    "imp": [
+      "vivía",
+      "vivías",
+      "vivía",
+      "vivíamos",
+      "vivíais",
+      "vivían"
+    ],
+    "ex": {
+      "present": [
+        "en Valencia.",
+        "住在瓦伦西亚。"
+      ],
+      "passe": [
+        "en Lima un año.",
+        "在利马住过一年。"
+      ],
+      "imparfait": [
+        "cerca del parque.",
+        "以前住在公园附近。"
+      ]
+    }
+  },
+  {
+    "id": "beber",
+    "inf": "beber",
+    "zh": "喝",
+    "level": "A1",
+    "femThird": true,
+    "pres": [
+      "bebo",
+      "bebes",
+      "bebe",
+      "bebemos",
+      "bebéis",
+      "beben"
+    ],
+    "past": [
+      "bebí",
+      "bebiste",
+      "bebió",
+      "bebimos",
+      "bebisteis",
+      "bebieron"
+    ],
+    "imp": [
+      "bebía",
+      "bebías",
+      "bebía",
+      "bebíamos",
+      "bebíais",
+      "bebían"
+    ],
+    "ex": {
+      "present": [
+        "té verde.",
+        "喝绿茶。"
+      ],
+      "passe": [
+        "zumo natural.",
+        "喝了鲜榨果汁。"
+      ],
+      "imparfait": [
+        "agua con gas.",
+        "以前常喝气泡水。"
+      ]
+    }
+  },
+  {
+    "id": "tomar",
+    "inf": "tomar",
+    "zh": "拿 / 乘坐",
+    "level": "A1",
+    "femThird": false,
+    "pres": [
+      "tomo",
+      "tomas",
+      "toma",
+      "tomamos",
+      "tomáis",
+      "toman"
+    ],
+    "past": [
+      "tomé",
+      "tomaste",
+      "tomó",
+      "tomamos",
+      "tomasteis",
+      "tomaron"
+    ],
+    "imp": [
+      "tomaba",
+      "tomabas",
+      "tomaba",
+      "tomábamos",
+      "tomabais",
+      "tomaban"
+    ],
+    "ex": {
+      "present": [
+        "el metro.",
+        "坐地铁。"
+      ],
+      "passe": [
+        "un taxi.",
+        "打了出租车。"
+      ],
+      "imparfait": [
+        "café sin azúcar.",
+        "以前喝无糖咖啡。"
+      ]
+    }
+  },
+  {
+    "id": "saber",
+    "inf": "saber",
+    "zh": "知道",
+    "level": "A2",
+    "femThird": true,
+    "pres": [
+      "sé",
+      "sabes",
+      "sabe",
+      "sabemos",
+      "sabéis",
+      "saben"
+    ],
+    "past": [
+      "supe",
+      "supiste",
+      "supo",
+      "supimos",
+      "supisteis",
+      "supieron"
+    ],
+    "imp": [
+      "sabía",
+      "sabías",
+      "sabía",
+      "sabíamos",
+      "sabíais",
+      "sabían"
+    ],
+    "ex": {
+      "present": [
+        "la respuesta.",
+        "知道答案。"
+      ],
+      "passe": [
+        "la noticia hoy.",
+        "今天得知了消息。"
+      ],
+      "imparfait": [
+        "nadar muy bien.",
+        "以前很会游泳。"
+      ]
+    }
+  },
+  {
+    "id": "ver",
+    "inf": "ver",
+    "zh": "看见",
+    "level": "A2",
+    "femThird": false,
+    "pres": [
+      "veo",
+      "ves",
+      "ve",
+      "vemos",
+      "veis",
+      "ven"
+    ],
+    "past": [
+      "vi",
+      "viste",
+      "vio",
+      "vimos",
+      "visteis",
+      "vieron"
+    ],
+    "imp": [
+      "veía",
+      "veías",
+      "veía",
+      "veíamos",
+      "veíais",
+      "veían"
+    ],
+    "ex": {
+      "present": [
+        "la película.",
+        "看电影。"
+      ],
+      "passe": [
+        "la exposición.",
+        "看了这场展。"
+      ],
+      "imparfait": [
+        "las estrellas.",
+        "以前常看星星。"
+      ]
+    }
+  },
+  {
+    "id": "dar",
+    "inf": "dar",
+    "zh": "给",
+    "level": "A2",
+    "femThird": true,
+    "pres": [
+      "doy",
+      "das",
+      "da",
+      "damos",
+      "dais",
+      "dan"
+    ],
+    "past": [
+      "di",
+      "diste",
+      "dio",
+      "dimos",
+      "disteis",
+      "dieron"
+    ],
+    "imp": [
+      "daba",
+      "dabas",
+      "daba",
+      "dábamos",
+      "dabais",
+      "daban"
+    ],
+    "ex": {
+      "present": [
+        "un paseo.",
+        "去散步。"
+      ],
+      "passe": [
+        "las gracias.",
+        "表达了感谢。"
+      ],
+      "imparfait": [
+        "clases de música.",
+        "以前教音乐课。"
+      ]
+    }
+  },
+  {
+    "id": "poner",
+    "inf": "poner",
+    "zh": "放",
+    "level": "A2",
+    "femThird": false,
+    "pres": [
+      "pongo",
+      "pones",
+      "pone",
+      "ponemos",
+      "ponéis",
+      "ponen"
+    ],
+    "past": [
+      "puse",
+      "pusiste",
+      "puso",
+      "pusimos",
+      "pusisteis",
+      "pusieron"
+    ],
+    "imp": [
+      "ponía",
+      "ponías",
+      "ponía",
+      "poníamos",
+      "poníais",
+      "ponían"
+    ],
+    "ex": {
+      "present": [
+        "la mesa.",
+        "摆好餐具。"
+      ],
+      "passe": [
+        "música suave.",
+        "放了轻音乐。"
+      ],
+      "imparfait": [
+        "flores aquí.",
+        "以前常在这儿插花。"
+      ]
+    }
+  },
+  {
+    "id": "salir",
+    "inf": "salir",
+    "zh": "出去",
+    "level": "A2",
+    "femThird": true,
+    "pres": [
+      "salgo",
+      "sales",
+      "sale",
+      "salimos",
+      "salís",
+      "salen"
+    ],
+    "past": [
+      "salí",
+      "saliste",
+      "salió",
+      "salimos",
+      "salisteis",
+      "salieron"
+    ],
+    "imp": [
+      "salía",
+      "salías",
+      "salía",
+      "salíamos",
+      "salíais",
+      "salían"
+    ],
+    "ex": {
+      "present": [
+        "esta noche.",
+        "今晚出门。"
+      ],
+      "passe": [
+        "del trabajo tarde.",
+        "很晚才下班。"
+      ],
+      "imparfait": [
+        "los sábados.",
+        "以前每周六出门。"
+      ]
+    }
+  },
+  {
+    "id": "leer",
+    "inf": "leer",
+    "zh": "阅读",
+    "level": "A2",
+    "femThird": false,
+    "pres": [
+      "leo",
+      "lees",
+      "lee",
+      "leemos",
+      "leéis",
+      "leen"
+    ],
+    "past": [
+      "leí",
+      "leíste",
+      "leyó",
+      "leímos",
+      "leísteis",
+      "leyeron"
+    ],
+    "imp": [
+      "leía",
+      "leías",
+      "leía",
+      "leíamos",
+      "leíais",
+      "leían"
+    ],
+    "ex": {
+      "present": [
+        "el periódico.",
+        "看报纸。"
+      ],
+      "passe": [
+        "esa novela.",
+        "读了那本小说。"
+      ],
+      "imparfait": [
+        "antes de dormir.",
+        "以前睡前看书。"
+      ]
+    }
+  },
+  {
+    "id": "escribir",
+    "inf": "escribir",
+    "zh": "写",
+    "level": "A2",
+    "femThird": true,
+    "pres": [
+      "escribo",
+      "escribes",
+      "escribe",
+      "escribimos",
+      "escribís",
+      "escriben"
+    ],
+    "past": [
+      "escribí",
+      "escribiste",
+      "escribió",
+      "escribimos",
+      "escribisteis",
+      "escribieron"
+    ],
+    "imp": [
+      "escribía",
+      "escribías",
+      "escribía",
+      "escribíamos",
+      "escribíais",
+      "escribían"
+    ],
+    "ex": {
+      "present": [
+        "un mensaje.",
+        "发一条消息。"
+      ],
+      "passe": [
+        "una carta.",
+        "写了一封信。"
+      ],
+      "imparfait": [
+        "en un diario.",
+        "以前常写日记。"
+      ]
+    }
+  },
+  {
+    "id": "dormir",
+    "inf": "dormir",
+    "zh": "睡觉",
+    "level": "A2",
+    "femThird": false,
+    "pres": [
+      "duermo",
+      "duermes",
+      "duerme",
+      "dormimos",
+      "dormís",
+      "duermen"
+    ],
+    "past": [
+      "dormí",
+      "dormiste",
+      "durmió",
+      "dormimos",
+      "dormisteis",
+      "durmieron"
+    ],
+    "imp": [
+      "dormía",
+      "dormías",
+      "dormía",
+      "dormíamos",
+      "dormíais",
+      "dormían"
+    ],
+    "ex": {
+      "present": [
+        "ocho horas.",
+        "睡八小时。"
+      ],
+      "passe": [
+        "muy bien ayer.",
+        "昨晚睡得很香。"
+      ],
+      "imparfait": [
+        "con calma.",
+        "以前睡得很安稳。"
+      ]
+    }
+  },
+  {
+    "id": "pedir",
+    "inf": "pedir",
+    "zh": "点单 / 请求",
+    "level": "A2",
+    "femThird": true,
+    "pres": [
+      "pido",
+      "pides",
+      "pide",
+      "pedimos",
+      "pedís",
+      "piden"
+    ],
+    "past": [
+      "pedí",
+      "pediste",
+      "pidió",
+      "pedimos",
+      "pedisteis",
+      "pidieron"
+    ],
+    "imp": [
+      "pedía",
+      "pedías",
+      "pedía",
+      "pedíamos",
+      "pedíais",
+      "pedían"
+    ],
+    "ex": {
+      "present": [
+        "la cuenta.",
+        "买单。"
+      ],
+      "passe": [
+        "dos tapas.",
+        "点了两份小吃。"
+      ],
+      "imparfait": [
+        "ayuda siempre.",
+        "以前总会求助。"
+      ]
+    }
+  },
+  {
+    "id": "volver",
+    "inf": "volver",
+    "zh": "回来",
+    "level": "A2",
+    "femThird": false,
+    "pres": [
+      "vuelvo",
+      "vuelves",
+      "vuelve",
+      "volvemos",
+      "volvéis",
+      "vuelven"
+    ],
+    "past": [
+      "volví",
+      "volviste",
+      "volvió",
+      "volvimos",
+      "volvisteis",
+      "volvieron"
+    ],
+    "imp": [
+      "volvía",
+      "volvías",
+      "volvía",
+      "volvíamos",
+      "volvíais",
+      "volvían"
+    ],
+    "ex": {
+      "present": [
+        "pronto.",
+        "很快回来。"
+      ],
+      "passe": [
+        "el domingo.",
+        "周日回来了。"
+      ],
+      "imparfait": [
+        "a pie siempre.",
+        "以前总是走着回去。"
+      ]
+    }
+  }
+]

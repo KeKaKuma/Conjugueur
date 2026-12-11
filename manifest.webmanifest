@@ -1,0 +1,25 @@
+{
+  "name": "Conjugueur",
+  "short_name": "Conjugueur",
+  "description": "法语 / 西班牙语 A1–A2 动词变位拨盘与盲测工具",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6F6F8",
+  "theme_color": "#F6F6F8",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
