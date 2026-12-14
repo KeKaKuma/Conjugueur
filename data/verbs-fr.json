@@ -23,6 +23,14 @@
       "étiez",
       "étaient"
     ],
+    "fut": [
+      "serai",
+      "seras",
+      "sera",
+      "serons",
+      "serez",
+      "seront"
+    ],
     "ex": {
       "present": [
         "à Paris.",
@@ -35,6 +43,10 @@
       "imparfait": [
         "au bureau.",
         "当时在办公室。"
+      ],
+      "futur": [
+        "à Lyon demain.",
+        "明天会在里昂。"
       ]
     }
   },
@@ -62,6 +74,14 @@
       "aviez",
       "avaient"
     ],
+    "fut": [
+      "aurai",
+      "auras",
+      "aura",
+      "aurons",
+      "aurez",
+      "auront"
+    ],
     "ex": {
       "present": [
         "le temps.",
@@ -74,6 +94,10 @@
       "imparfait": [
         "un chat.",
         "以前养过一只猫。"
+      ],
+      "futur": [
+        "la réponse demain.",
+        "明天就会有答复。"
       ]
     }
   },
@@ -101,6 +125,14 @@
       "alliez",
       "allaient"
     ],
+    "fut": [
+      "irai",
+      "iras",
+      "ira",
+      "irons",
+      "irez",
+      "iront"
+    ],
     "ex": {
       "present": [
         "au marché.",
@@ -113,6 +145,10 @@
       "imparfait": [
         "à la mer.",
         "以前常去海边。"
+      ],
+      "futur": [
+        "à Nice cet été.",
+        "今年夏天会去尼斯。"
       ]
     }
   },
@@ -140,6 +176,14 @@
       "faisiez",
       "faisaient"
     ],
+    "fut": [
+      "ferai",
+      "feras",
+      "fera",
+      "ferons",
+      "ferez",
+      "feront"
+    ],
     "ex": {
       "present": [
         "du sport.",
@@ -152,6 +196,10 @@
       "imparfait": [
         "du vélo.",
         "以前常骑车。"
+      ],
+      "futur": [
+        "le nécessaire.",
+        "会做好安排。"
       ]
     }
   },
@@ -179,6 +227,14 @@
       "disiez",
       "disaient"
     ],
+    "fut": [
+      "dirai",
+      "diras",
+      "dira",
+      "dirons",
+      "direz",
+      "diront"
+    ],
     "ex": {
       "present": [
         "la vérité.",
@@ -191,6 +247,10 @@
       "imparfait": [
         "toujours merci.",
         "以前总说谢谢。"
+      ],
+      "futur": [
+        "la suite plus tard.",
+        "之后会说后续。"
       ]
     }
   },
@@ -218,6 +278,14 @@
       "pouviez",
       "pouvaient"
     ],
+    "fut": [
+      "pourrai",
+      "pourras",
+      "pourra",
+      "pourrons",
+      "pourrez",
+      "pourront"
+    ],
     "ex": {
       "present": [
         "venir demain.",
@@ -230,6 +298,10 @@
       "imparfait": [
         "rester ici.",
         "当时能留在这儿。"
+      ],
+      "futur": [
+        "aider dès lundi.",
+        "周一起就能帮忙。"
       ]
     }
   },
@@ -257,6 +329,14 @@
       "vouliez",
       "voulaient"
     ],
+    "fut": [
+      "voudrai",
+      "voudras",
+      "voudra",
+      "voudrons",
+      "voudrez",
+      "voudront"
+    ],
     "ex": {
       "present": [
         "un café.",
@@ -269,6 +349,10 @@
       "imparfait": [
         "partir tôt.",
         "当时想早点走。"
+      ],
+      "futur": [
+        "voir le résultat.",
+        "会想看到结果。"
       ]
     }
   },
@@ -296,6 +380,14 @@
       "veniez",
       "venaient"
     ],
+    "fut": [
+      "viendrai",
+      "viendras",
+      "viendra",
+      "viendrons",
+      "viendrez",
+      "viendront"
+    ],
     "ex": {
       "present": [
         "en train.",
@@ -308,6 +400,10 @@
       "imparfait": [
         "chaque été.",
         "以前每夏都来。"
+      ],
+      "futur": [
+        "avec plaisir.",
+        "会很乐意过来。"
       ]
     }
   },
@@ -335,6 +431,14 @@
       "preniez",
       "prenaient"
     ],
+    "fut": [
+      "prendrai",
+      "prendras",
+      "prendra",
+      "prendrons",
+      "prendrez",
+      "prendront"
+    ],
     "ex": {
       "present": [
         "le métro.",
@@ -347,6 +451,10 @@
       "imparfait": [
         "le bus.",
         "以前常坐公交。"
+      ],
+      "futur": [
+        "le premier train.",
+        "会赶第一班火车。"
       ]
     }
   },
@@ -374,6 +482,14 @@
       "parliez",
       "parlaient"
     ],
+    "fut": [
+      "parlerai",
+      "parleras",
+      "parlera",
+      "parlerons",
+      "parlerez",
+      "parleront"
+    ],
     "ex": {
       "present": [
         "français.",
@@ -386,6 +502,10 @@
       "imparfait": [
         "très vite.",
         "当时说得很快。"
+      ],
+      "futur": [
+        "du projet demain.",
+        "明天会谈这个项目。"
       ]
     }
   },
@@ -413,6 +533,14 @@
       "aimiez",
       "aimaient"
     ],
+    "fut": [
+      "aimerai",
+      "aimeras",
+      "aimera",
+      "aimerons",
+      "aimerez",
+      "aimeront"
+    ],
     "ex": {
       "present": [
         "ce quartier.",
@@ -425,6 +553,10 @@
       "imparfait": [
         "le jazz.",
         "以前爱听爵士。"
+      ],
+      "futur": [
+        "cette ville.",
+        "一定会喜欢这座城。"
       ]
     }
   },
@@ -452,6 +584,14 @@
       "mangiez",
       "mangeaient"
     ],
+    "fut": [
+      "mangerai",
+      "mangeras",
+      "mangera",
+      "mangerons",
+      "mangerez",
+      "mangeront"
+    ],
     "ex": {
       "present": [
         "au calme.",
@@ -464,6 +604,10 @@
       "imparfait": [
         "ensemble.",
         "当时一起吃饭。"
+      ],
+      "futur": [
+        "au bistrot ce soir.",
+        "今晚会在小酒馆吃。"
       ]
     }
   },
@@ -491,6 +635,14 @@
       "finissiez",
       "finissaient"
     ],
+    "fut": [
+      "finirai",
+      "finiras",
+      "finira",
+      "finirons",
+      "finirez",
+      "finiront"
+    ],
     "ex": {
       "present": [
         "à midi.",
@@ -503,6 +655,10 @@
       "imparfait": [
         "tard le soir.",
         "以前很晚收工。"
+      ],
+      "futur": [
+        "avant vendredi.",
+        "周五前会完成。"
       ]
     }
   },
@@ -530,6 +686,14 @@
       "buviez",
       "buvaient"
     ],
+    "fut": [
+      "boirai",
+      "boiras",
+      "boira",
+      "boirons",
+      "boirez",
+      "boiront"
+    ],
     "ex": {
       "present": [
         "du thé.",
@@ -542,6 +706,520 @@
       "imparfait": [
         "du cacao.",
         "以前常喝热可可。"
+      ],
+      "futur": [
+        "un verre ce soir.",
+        "今晚会喝一杯。"
+      ]
+    }
+  },
+  {
+    "id": "donner",
+    "inf": "donner",
+    "zh": "给",
+    "level": "A1",
+    "aux": "avoir",
+    "pp": "donné",
+    "femThird": true,
+    "pres": [
+      "donne",
+      "donnes",
+      "donne",
+      "donnons",
+      "donnez",
+      "donnent"
+    ],
+    "imp": [
+      "donnais",
+      "donnais",
+      "donnait",
+      "donnions",
+      "donniez",
+      "donnaient"
+    ],
+    "fut": [
+      "donnerai",
+      "donneras",
+      "donnera",
+      "donnerons",
+      "donnerez",
+      "donneront"
+    ],
+    "ex": {
+      "present": [
+        "un exemple.",
+        "举个例子。"
+      ],
+      "passe": [
+        "la clé hier.",
+        "昨天给了钥匙。"
+      ],
+      "imparfait": [
+        "des cours ici.",
+        "以前在这儿上课。"
+      ],
+      "futur": [
+        "des nouvelles bientôt.",
+        "很快会给消息。"
+      ]
+    }
+  },
+  {
+    "id": "habiter",
+    "inf": "habiter",
+    "zh": "居住",
+    "level": "A1",
+    "aux": "avoir",
+    "pp": "habité",
+    "femThird": false,
+    "pres": [
+      "habite",
+      "habites",
+      "habite",
+      "habitons",
+      "habitez",
+      "habitent"
+    ],
+    "imp": [
+      "habitais",
+      "habitais",
+      "habitait",
+      "habitions",
+      "habitiez",
+      "habitaient"
+    ],
+    "fut": [
+      "habiterai",
+      "habiteras",
+      "habitera",
+      "habiterons",
+      "habiterez",
+      "habiteront"
+    ],
+    "ex": {
+      "present": [
+        "près du parc.",
+        "住在公园附近。"
+      ],
+      "passe": [
+        "à Bordeaux.",
+        "在波尔多住过。"
+      ],
+      "imparfait": [
+        "au centre-ville.",
+        "以前住在市中心。"
+      ],
+      "futur": [
+        "au bord de la mer.",
+        "将来会住在海边。"
+      ]
+    }
+  },
+  {
+    "id": "travailler",
+    "inf": "travailler",
+    "zh": "工作",
+    "level": "A1",
+    "aux": "avoir",
+    "pp": "travaillé",
+    "femThird": true,
+    "pres": [
+      "travaille",
+      "travailles",
+      "travaille",
+      "travaillons",
+      "travaillez",
+      "travaillent"
+    ],
+    "imp": [
+      "travaillais",
+      "travaillais",
+      "travaillait",
+      "travaillions",
+      "travailliez",
+      "travaillaient"
+    ],
+    "fut": [
+      "travaillerai",
+      "travailleras",
+      "travaillera",
+      "travaillerons",
+      "travaillerez",
+      "travailleront"
+    ],
+    "ex": {
+      "present": [
+        "à distance.",
+        "远程办公。"
+      ],
+      "passe": [
+        "tout le matin.",
+        "忙了一整个上午。"
+      ],
+      "imparfait": [
+        "dans un studio.",
+        "以前在工作室上班。"
+      ],
+      "futur": [
+        "sur ce dossier.",
+        "接下来会跟进这个案子。"
+      ]
+    }
+  },
+  {
+    "id": "regarder",
+    "inf": "regarder",
+    "zh": "看 / 注视",
+    "level": "A1",
+    "aux": "avoir",
+    "pp": "regardé",
+    "femThird": false,
+    "pres": [
+      "regarde",
+      "regardes",
+      "regarde",
+      "regardons",
+      "regardez",
+      "regardent"
+    ],
+    "imp": [
+      "regardais",
+      "regardais",
+      "regardait",
+      "regardions",
+      "regardiez",
+      "regardaient"
+    ],
+    "fut": [
+      "regarderai",
+      "regarderas",
+      "regardera",
+      "regarderons",
+      "regarderez",
+      "regarderont"
+    ],
+    "ex": {
+      "present": [
+        "le ciel.",
+        "看着天空。"
+      ],
+      "passe": [
+        "un documentaire.",
+        "看了一部纪录片。"
+      ],
+      "imparfait": [
+        "les étoiles.",
+        "以前常看星星。"
+      ],
+      "futur": [
+        "ce film ce soir.",
+        "今晚会看这部电影。"
+      ]
+    }
+  },
+  {
+    "id": "ecouter",
+    "inf": "écouter",
+    "zh": "听",
+    "level": "A1",
+    "aux": "avoir",
+    "pp": "écouté",
+    "femThird": true,
+    "pres": [
+      "écoute",
+      "écoutes",
+      "écoute",
+      "écoutons",
+      "écoutez",
+      "écoutent"
+    ],
+    "imp": [
+      "écoutais",
+      "écoutais",
+      "écoutait",
+      "écoutions",
+      "écoutiez",
+      "écoutaient"
+    ],
+    "fut": [
+      "écouterai",
+      "écouteras",
+      "écoutera",
+      "écouterons",
+      "écouterez",
+      "écouteront"
+    ],
+    "ex": {
+      "present": [
+        "la radio.",
+        "听广播。"
+      ],
+      "passe": [
+        "cet album.",
+        "听了这张专辑。"
+      ],
+      "imparfait": [
+        "des vinyles.",
+        "以前常听黑胶。"
+      ],
+      "futur": [
+        "le podcast demain.",
+        "明天会听这期播客。"
+      ]
+    }
+  },
+  {
+    "id": "acheter",
+    "inf": "acheter",
+    "zh": "买",
+    "level": "A1",
+    "aux": "avoir",
+    "pp": "acheté",
+    "femThird": false,
+    "pres": [
+      "achète",
+      "achètes",
+      "achète",
+      "achetons",
+      "achetez",
+      "achètent"
+    ],
+    "imp": [
+      "achetais",
+      "achetais",
+      "achetait",
+      "achetions",
+      "achetiez",
+      "achetaient"
+    ],
+    "fut": [
+      "achèterai",
+      "achèteras",
+      "achètera",
+      "achèterons",
+      "achèterez",
+      "achèteront"
+    ],
+    "ex": {
+      "present": [
+        "du pain frais.",
+        "买新鲜面包。"
+      ],
+      "passe": [
+        "les billets.",
+        "买了票。"
+      ],
+      "imparfait": [
+        "des fruits ici.",
+        "以前常在这儿买水果。"
+      ],
+      "futur": [
+        "un vélo bientôt.",
+        "很快会买辆自行车。"
+      ]
+    }
+  },
+  {
+    "id": "arriver",
+    "inf": "arriver",
+    "zh": "到达",
+    "level": "A1",
+    "aux": "etre",
+    "pp": "arrivé",
+    "femThird": true,
+    "pres": [
+      "arrive",
+      "arrives",
+      "arrive",
+      "arrivons",
+      "arrivez",
+      "arrivent"
+    ],
+    "imp": [
+      "arrivais",
+      "arrivais",
+      "arrivait",
+      "arrivions",
+      "arriviez",
+      "arrivaient"
+    ],
+    "fut": [
+      "arriverai",
+      "arriveras",
+      "arrivera",
+      "arriverons",
+      "arriverez",
+      "arriveront"
+    ],
+    "ex": {
+      "present": [
+        "dans dix minutes.",
+        "十分钟后到。"
+      ],
+      "passe": [
+        "tôt ce matin.",
+        "今早就到了。"
+      ],
+      "imparfait": [
+        "toujours avant neuf heures.",
+        "以前总在九点前到。"
+      ],
+      "futur": [
+        "à midi pile.",
+        "中午整点会到。"
+      ]
+    }
+  },
+  {
+    "id": "rester",
+    "inf": "rester",
+    "zh": "留下 / 待在",
+    "level": "A1",
+    "aux": "etre",
+    "pp": "resté",
+    "femThird": false,
+    "pres": [
+      "reste",
+      "restes",
+      "reste",
+      "restons",
+      "restez",
+      "restent"
+    ],
+    "imp": [
+      "restais",
+      "restais",
+      "restait",
+      "restions",
+      "restiez",
+      "restaient"
+    ],
+    "fut": [
+      "resterai",
+      "resteras",
+      "restera",
+      "resterons",
+      "resterez",
+      "resteront"
+    ],
+    "ex": {
+      "present": [
+        "à la maison.",
+        "待在家里。"
+      ],
+      "passe": [
+        "trois jours là-bas.",
+        "在那边待了三天。"
+      ],
+      "imparfait": [
+        "calme en réunion.",
+        "当时在会上很冷静。"
+      ],
+      "futur": [
+        "jusqu'à dimanche.",
+        "会一直待到周日。"
+      ]
+    }
+  },
+  {
+    "id": "passer",
+    "inf": "passer",
+    "zh": "经过 / 度过",
+    "level": "A1",
+    "aux": "avoir",
+    "pp": "passé",
+    "femThird": true,
+    "pres": [
+      "passe",
+      "passes",
+      "passe",
+      "passons",
+      "passez",
+      "passent"
+    ],
+    "imp": [
+      "passais",
+      "passais",
+      "passait",
+      "passions",
+      "passiez",
+      "passaient"
+    ],
+    "fut": [
+      "passerai",
+      "passeras",
+      "passera",
+      "passerons",
+      "passerez",
+      "passeront"
+    ],
+    "ex": {
+      "present": [
+        "un bon moment.",
+        "度过愉快时光。"
+      ],
+      "passe": [
+        "le week-end à Annecy.",
+        "在安纳西过了周末。"
+      ],
+      "imparfait": [
+        "l'été en Bretagne.",
+        "以前夏天都在布列塔尼过。"
+      ],
+      "futur": [
+        "un examen en juin.",
+        "六月会参加考试。"
+      ]
+    }
+  },
+  {
+    "id": "demander",
+    "inf": "demander",
+    "zh": "问 / 请求",
+    "level": "A1",
+    "aux": "avoir",
+    "pp": "demandé",
+    "femThird": false,
+    "pres": [
+      "demande",
+      "demandes",
+      "demande",
+      "demandons",
+      "demandez",
+      "demandent"
+    ],
+    "imp": [
+      "demandais",
+      "demandais",
+      "demandait",
+      "demandions",
+      "demandiez",
+      "demandaient"
+    ],
+    "fut": [
+      "demanderai",
+      "demanderas",
+      "demandera",
+      "demanderons",
+      "demanderez",
+      "demanderont"
+    ],
+    "ex": {
+      "present": [
+        "l'addition.",
+        "要账单。"
+      ],
+      "passe": [
+        "un conseil.",
+        "请教了个建议。"
+      ],
+      "imparfait": [
+        "souvent pourquoi.",
+        "以前总爱问为什么。"
+      ],
+      "futur": [
+        "des précisions demain.",
+        "明天会问清楚细节。"
       ]
     }
   },
@@ -569,6 +1247,14 @@
       "saviez",
       "savaient"
     ],
+    "fut": [
+      "saurai",
+      "sauras",
+      "saura",
+      "saurons",
+      "saurez",
+      "sauront"
+    ],
     "ex": {
       "present": [
         "la réponse.",
@@ -581,6 +1267,10 @@
       "imparfait": [
         "nager tôt.",
         "很小就会游泳。"
+      ],
+      "futur": [
+        "bientôt la date.",
+        "很快就会知道日期。"
       ]
     }
   },
@@ -608,6 +1298,14 @@
       "deviez",
       "devaient"
     ],
+    "fut": [
+      "devrai",
+      "devras",
+      "devra",
+      "devrons",
+      "devrez",
+      "devront"
+    ],
     "ex": {
       "present": [
         "partir tôt.",
@@ -620,6 +1318,10 @@
       "imparfait": [
         "travailler tard.",
         "当时常加班。"
+      ],
+      "futur": [
+        "choisir demain.",
+        "明天得做决定。"
       ]
     }
   },
@@ -647,6 +1349,14 @@
       "voyiez",
       "voyaient"
     ],
+    "fut": [
+      "verrai",
+      "verras",
+      "verra",
+      "verrons",
+      "verrez",
+      "verront"
+    ],
     "ex": {
       "present": [
         "la mer.",
@@ -659,6 +1369,10 @@
       "imparfait": [
         "souvent Claire.",
         "以前常见克莱尔。"
+      ],
+      "futur": [
+        "ça la semaine prochaine.",
+        "下周会看这件事。"
       ]
     }
   },
@@ -686,6 +1400,14 @@
       "partiez",
       "partaient"
     ],
+    "fut": [
+      "partirai",
+      "partiras",
+      "partira",
+      "partirons",
+      "partirez",
+      "partiront"
+    ],
     "ex": {
       "present": [
         "à huit heures.",
@@ -698,6 +1420,10 @@
       "imparfait": [
         "en vacances.",
         "当时正要去度假。"
+      ],
+      "futur": [
+        "tôt demain matin.",
+        "明早一早就会出发。"
       ]
     }
   },
@@ -725,6 +1451,14 @@
       "sortiez",
       "sortaient"
     ],
+    "fut": [
+      "sortirai",
+      "sortiras",
+      "sortira",
+      "sortirons",
+      "sortirez",
+      "sortiront"
+    ],
     "ex": {
       "present": [
         "ce soir.",
@@ -737,6 +1471,10 @@
       "imparfait": [
         "chaque samedi.",
         "以前每逢周六出门。"
+      ],
+      "futur": [
+        "après le dîner.",
+        "晚饭后会出门。"
       ]
     }
   },
@@ -764,6 +1502,14 @@
       "mettiez",
       "mettaient"
     ],
+    "fut": [
+      "mettrai",
+      "mettras",
+      "mettra",
+      "mettrons",
+      "mettrez",
+      "mettront"
+    ],
     "ex": {
       "present": [
         "la table.",
@@ -776,6 +1522,10 @@
       "imparfait": [
         "un chapeau.",
         "以前总戴帽子。"
+      ],
+      "futur": [
+        "le livre ici.",
+        "会把书放在这儿。"
       ]
     }
   },
@@ -803,6 +1553,14 @@
       "lisiez",
       "lisaient"
     ],
+    "fut": [
+      "lirai",
+      "liras",
+      "lira",
+      "lirons",
+      "lirez",
+      "liront"
+    ],
     "ex": {
       "present": [
         "le journal.",
@@ -815,6 +1573,10 @@
       "imparfait": [
         "le soir.",
         "以前睡前看书。"
+      ],
+      "futur": [
+        "l'article dans le train.",
+        "会在火车上看这篇文章。"
       ]
     }
   },
@@ -842,6 +1604,14 @@
       "écriviez",
       "écrivaient"
     ],
+    "fut": [
+      "écrirai",
+      "écriras",
+      "écrira",
+      "écrirons",
+      "écrirez",
+      "écriront"
+    ],
     "ex": {
       "present": [
         "un message.",
@@ -854,6 +1624,10 @@
       "imparfait": [
         "dans un carnet.",
         "以前常在手账里写。"
+      ],
+      "futur": [
+        "un mail ce soir.",
+        "今晚会写封邮件。"
       ]
     }
   },
@@ -881,6 +1655,14 @@
       "choisissiez",
       "choisissaient"
     ],
+    "fut": [
+      "choisirai",
+      "choisiras",
+      "choisira",
+      "choisirons",
+      "choisirez",
+      "choisiront"
+    ],
     "ex": {
       "present": [
         "le menu.",
@@ -893,6 +1675,10 @@
       "imparfait": [
         "avec soin.",
         "当时挑得很仔细。"
+      ],
+      "futur": [
+        "la date ensemble.",
+        "会一起选定日期。"
       ]
     }
   },
@@ -920,6 +1706,14 @@
       "attendiez",
       "attendaient"
     ],
+    "fut": [
+      "attendrai",
+      "attendras",
+      "attendra",
+      "attendrons",
+      "attendrez",
+      "attendront"
+    ],
     "ex": {
       "present": [
         "le train.",
@@ -932,6 +1726,826 @@
       "imparfait": [
         "devant la gare.",
         "当时在站前等着。"
+      ],
+      "futur": [
+        "devant l'entrée.",
+        "会在入口处等。"
+      ]
+    }
+  },
+  {
+    "id": "comprendre",
+    "inf": "comprendre",
+    "zh": "理解",
+    "level": "A2",
+    "aux": "avoir",
+    "pp": "compris",
+    "femThird": false,
+    "pres": [
+      "comprends",
+      "comprends",
+      "comprend",
+      "comprenons",
+      "comprenez",
+      "comprennent"
+    ],
+    "imp": [
+      "comprenais",
+      "comprenais",
+      "comprenait",
+      "comprenions",
+      "compreniez",
+      "comprenaient"
+    ],
+    "fut": [
+      "comprendrai",
+      "comprendras",
+      "comprendra",
+      "comprendrons",
+      "comprendrez",
+      "comprendront"
+    ],
+    "ex": {
+      "present": [
+        "la question.",
+        "听懂了这个问题。"
+      ],
+      "passe": [
+        "tout de suite.",
+        "马上就明白了。"
+      ],
+      "imparfait": [
+        "très vite.",
+        "当时理解得很快。"
+      ],
+      "futur": [
+        "mieux plus tard.",
+        "以后会更明白。"
+      ]
+    }
+  },
+  {
+    "id": "apprendre",
+    "inf": "apprendre",
+    "zh": "学习",
+    "level": "A2",
+    "aux": "avoir",
+    "pp": "appris",
+    "femThird": true,
+    "pres": [
+      "apprends",
+      "apprends",
+      "apprend",
+      "apprenons",
+      "apprenez",
+      "apprennent"
+    ],
+    "imp": [
+      "apprenais",
+      "apprenais",
+      "apprenait",
+      "apprenions",
+      "appreniez",
+      "apprenaient"
+    ],
+    "fut": [
+      "apprendrai",
+      "apprendras",
+      "apprendra",
+      "apprendrons",
+      "apprendrez",
+      "apprendront"
+    ],
+    "ex": {
+      "present": [
+        "le français.",
+        "学法语。"
+      ],
+      "passe": [
+        "une nouvelle règle.",
+        "学了条新规则。"
+      ],
+      "imparfait": [
+        "le piano.",
+        "以前学过钢琴。"
+      ],
+      "futur": [
+        "l'espagnol ensuite.",
+        "之后会学西班牙语。"
+      ]
+    }
+  },
+  {
+    "id": "connaitre",
+    "inf": "connaître",
+    "zh": "认识 / 熟悉",
+    "level": "A2",
+    "aux": "avoir",
+    "pp": "connu",
+    "femThird": false,
+    "pres": [
+      "connais",
+      "connais",
+      "connaît",
+      "connaissons",
+      "connaissez",
+      "connaissent"
+    ],
+    "imp": [
+      "connaissais",
+      "connaissais",
+      "connaissait",
+      "connaissions",
+      "connaissiez",
+      "connaissaient"
+    ],
+    "fut": [
+      "connaîtrai",
+      "connaîtras",
+      "connaîtra",
+      "connaîtrons",
+      "connaîtrez",
+      "connaîtront"
+    ],
+    "ex": {
+      "present": [
+        "bien ce café.",
+        "很熟这家咖啡馆。"
+      ],
+      "passe": [
+        "cet endroit par hasard.",
+        "偶然知道了这个地方。"
+      ],
+      "imparfait": [
+        "déjà son nom.",
+        "当时就知道他的名字。"
+      ],
+      "futur": [
+        "le résultat lundi.",
+        "周一就会知道结果。"
+      ]
+    }
+  },
+  {
+    "id": "croire",
+    "inf": "croire",
+    "zh": "相信 / 认为",
+    "level": "A2",
+    "aux": "avoir",
+    "pp": "cru",
+    "femThird": true,
+    "pres": [
+      "crois",
+      "crois",
+      "croit",
+      "croyons",
+      "croyez",
+      "croient"
+    ],
+    "imp": [
+      "croyais",
+      "croyais",
+      "croyait",
+      "croyions",
+      "croyiez",
+      "croyaient"
+    ],
+    "fut": [
+      "croirai",
+      "croiras",
+      "croira",
+      "croirons",
+      "croirez",
+      "croiront"
+    ],
+    "ex": {
+      "present": [
+        "à ce projet.",
+        "看好这个项目。"
+      ],
+      "passe": [
+        "cette histoire.",
+        "信了这个故事。"
+      ],
+      "imparfait": [
+        "que c'était loin.",
+        "当时以为很远。"
+      ],
+      "futur": [
+        "à cette promesse.",
+        "会相信这个承诺。"
+      ]
+    }
+  },
+  {
+    "id": "dormir",
+    "inf": "dormir",
+    "zh": "睡觉",
+    "level": "A2",
+    "aux": "avoir",
+    "pp": "dormi",
+    "femThird": false,
+    "pres": [
+      "dors",
+      "dors",
+      "dort",
+      "dormons",
+      "dormez",
+      "dorment"
+    ],
+    "imp": [
+      "dormais",
+      "dormais",
+      "dormait",
+      "dormions",
+      "dormiez",
+      "dormaient"
+    ],
+    "fut": [
+      "dormirai",
+      "dormiras",
+      "dormira",
+      "dormirons",
+      "dormirez",
+      "dormiront"
+    ],
+    "ex": {
+      "present": [
+        "huit heures.",
+        "睡八小时。"
+      ],
+      "passe": [
+        "très bien hier.",
+        "昨晚睡得很香。"
+      ],
+      "imparfait": [
+        "tard le dimanche.",
+        "以前周日总睡懒觉。"
+      ],
+      "futur": [
+        "dans le train de nuit.",
+        "会在夜班火车上睡。"
+      ]
+    }
+  },
+  {
+    "id": "ouvrir",
+    "inf": "ouvrir",
+    "zh": "打开",
+    "level": "A2",
+    "aux": "avoir",
+    "pp": "ouvert",
+    "femThird": true,
+    "pres": [
+      "ouvre",
+      "ouvres",
+      "ouvre",
+      "ouvrons",
+      "ouvrez",
+      "ouvrent"
+    ],
+    "imp": [
+      "ouvrais",
+      "ouvrais",
+      "ouvrait",
+      "ouvrions",
+      "ouvriez",
+      "ouvraient"
+    ],
+    "fut": [
+      "ouvrirai",
+      "ouvriras",
+      "ouvrira",
+      "ouvrirons",
+      "ouvrirez",
+      "ouvriront"
+    ],
+    "ex": {
+      "present": [
+        "la fenêtre.",
+        "打开窗户。"
+      ],
+      "passe": [
+        "le colis ce matin.",
+        "今早拆了包裹。"
+      ],
+      "imparfait": [
+        "la boutique à neuf heures.",
+        "以前九点开门营业。"
+      ],
+      "futur": [
+        "le dossier demain.",
+        "明天会开启这份文件。"
+      ]
+    }
+  },
+  {
+    "id": "repondre",
+    "inf": "répondre",
+    "zh": "回答 / 回复",
+    "level": "A2",
+    "aux": "avoir",
+    "pp": "répondu",
+    "femThird": false,
+    "pres": [
+      "réponds",
+      "réponds",
+      "répond",
+      "répondons",
+      "répondez",
+      "répondent"
+    ],
+    "imp": [
+      "répondais",
+      "répondais",
+      "répondait",
+      "répondions",
+      "répondiez",
+      "répondaient"
+    ],
+    "fut": [
+      "répondrai",
+      "répondras",
+      "répondra",
+      "répondrons",
+      "répondrez",
+      "répondront"
+    ],
+    "ex": {
+      "present": [
+        "au message.",
+        "回复消息。"
+      ],
+      "passe": [
+        "tout de suite.",
+        "立刻就回复了。"
+      ],
+      "imparfait": [
+        "toujours par écrit.",
+        "以前总用书面回复。"
+      ],
+      "futur": [
+        "dès ce soir.",
+        "今晚就会回复。"
+      ]
+    }
+  },
+  {
+    "id": "entendre",
+    "inf": "entendre",
+    "zh": "听见",
+    "level": "A2",
+    "aux": "avoir",
+    "pp": "entendu",
+    "femThird": true,
+    "pres": [
+      "entends",
+      "entends",
+      "entend",
+      "entendons",
+      "entendez",
+      "entendent"
+    ],
+    "imp": [
+      "entendais",
+      "entendais",
+      "entendait",
+      "entendions",
+      "entendiez",
+      "entendaient"
+    ],
+    "fut": [
+      "entendrai",
+      "entendras",
+      "entendra",
+      "entendrons",
+      "entendrez",
+      "entendront"
+    ],
+    "ex": {
+      "present": [
+        "la musique.",
+        "听见了音乐声。"
+      ],
+      "passe": [
+        "un bruit dehors.",
+        "听到外面有动静。"
+      ],
+      "imparfait": [
+        "les cloches d'ici.",
+        "当时在这儿能听到钟声。"
+      ],
+      "futur": [
+        "son discours demain.",
+        "明天会听到他的演讲。"
+      ]
+    }
+  },
+  {
+    "id": "penser",
+    "inf": "penser",
+    "zh": "思考 / 觉得",
+    "level": "A2",
+    "aux": "avoir",
+    "pp": "pensé",
+    "femThird": false,
+    "pres": [
+      "pense",
+      "penses",
+      "pense",
+      "pensons",
+      "pensez",
+      "pensent"
+    ],
+    "imp": [
+      "pensais",
+      "pensais",
+      "pensait",
+      "pensions",
+      "pensiez",
+      "pensaient"
+    ],
+    "fut": [
+      "penserai",
+      "penseras",
+      "pensera",
+      "penserons",
+      "penserez",
+      "penseront"
+    ],
+    "ex": {
+      "present": [
+        "aux vacances.",
+        "想着假期。"
+      ],
+      "passe": [
+        "à cette solution.",
+        "想到了这个办法。"
+      ],
+      "imparfait": [
+        "souvent à ce voyage.",
+        "以前常想起那次旅行。"
+      ],
+      "futur": [
+        "à tout avant de partir.",
+        "出发前会都想周全。"
+      ]
+    }
+  },
+  {
+    "id": "trouver",
+    "inf": "trouver",
+    "zh": "找到 / 觉得",
+    "level": "A2",
+    "aux": "avoir",
+    "pp": "trouvé",
+    "femThird": true,
+    "pres": [
+      "trouve",
+      "trouves",
+      "trouve",
+      "trouvons",
+      "trouvez",
+      "trouvent"
+    ],
+    "imp": [
+      "trouvais",
+      "trouvais",
+      "trouvait",
+      "trouvions",
+      "trouviez",
+      "trouvaient"
+    ],
+    "fut": [
+      "trouverai",
+      "trouveras",
+      "trouvera",
+      "trouverons",
+      "trouverez",
+      "trouveront"
+    ],
+    "ex": {
+      "present": [
+        "le chemin.",
+        "找到了路。"
+      ],
+      "passe": [
+        "une bonne table.",
+        "找了家不错的馆子。"
+      ],
+      "imparfait": [
+        "le quartier calme.",
+        "当时觉得这个街区很安静。"
+      ],
+      "futur": [
+        "vite une solution.",
+        "很快会找到办法。"
+      ]
+    }
+  },
+  {
+    "id": "recevoir",
+    "inf": "recevoir",
+    "zh": "收到",
+    "level": "B1",
+    "aux": "avoir",
+    "pp": "reçu",
+    "femThird": false,
+    "pres": [
+      "reçois",
+      "reçois",
+      "reçoit",
+      "recevons",
+      "recevez",
+      "reçoivent"
+    ],
+    "imp": [
+      "recevais",
+      "recevais",
+      "recevait",
+      "recevions",
+      "receviez",
+      "recevaient"
+    ],
+    "fut": [
+      "recevrai",
+      "recevras",
+      "recevra",
+      "recevrons",
+      "recevrez",
+      "recevront"
+    ],
+    "ex": {
+      "present": [
+        "le colis aujourd'hui.",
+        "今天收到包裹。"
+      ],
+      "passe": [
+        "ton invitation.",
+        "收到了你的邀请。"
+      ],
+      "imparfait": [
+        "des lettres chaque mois.",
+        "以前每月都会收到信。"
+      ],
+      "futur": [
+        "le contrat lundi.",
+        "周一会收到合同。"
+      ]
+    }
+  },
+  {
+    "id": "envoyer",
+    "inf": "envoyer",
+    "zh": "发送 / 寄",
+    "level": "B1",
+    "aux": "avoir",
+    "pp": "envoyé",
+    "femThird": true,
+    "pres": [
+      "envoie",
+      "envoies",
+      "envoie",
+      "envoyons",
+      "envoyez",
+      "envoient"
+    ],
+    "imp": [
+      "envoyais",
+      "envoyais",
+      "envoyait",
+      "envoyions",
+      "envoyiez",
+      "envoyaient"
+    ],
+    "fut": [
+      "enverrai",
+      "enverras",
+      "enverra",
+      "enverrons",
+      "enverrez",
+      "enverront"
+    ],
+    "ex": {
+      "present": [
+        "le fichier.",
+        "发送文件。"
+      ],
+      "passe": [
+        "un message hier.",
+        "昨天发了条消息。"
+      ],
+      "imparfait": [
+        "des cartes postales.",
+        "以前常寄明信片。"
+      ],
+      "futur": [
+        "le lien ce soir.",
+        "今晚会把链接发过去。"
+      ]
+    }
+  },
+  {
+    "id": "courir",
+    "inf": "courir",
+    "zh": "跑",
+    "level": "B1",
+    "aux": "avoir",
+    "pp": "couru",
+    "femThird": false,
+    "pres": [
+      "cours",
+      "cours",
+      "court",
+      "courons",
+      "courez",
+      "courent"
+    ],
+    "imp": [
+      "courais",
+      "courais",
+      "courait",
+      "courions",
+      "couriez",
+      "couraient"
+    ],
+    "fut": [
+      "courrai",
+      "courras",
+      "courra",
+      "courrons",
+      "courrez",
+      "courront"
+    ],
+    "ex": {
+      "present": [
+        "au parc.",
+        "在公园跑步。"
+      ],
+      "passe": [
+        "dix kilomètres.",
+        "跑了十公里。"
+      ],
+      "imparfait": [
+        "chaque matin.",
+        "以前每天早上跑步。"
+      ],
+      "futur": [
+        "le semi-marathon.",
+        "会去跑半程马拉松。"
+      ]
+    }
+  },
+  {
+    "id": "tenir",
+    "inf": "tenir",
+    "zh": "握住 / 坚持",
+    "level": "B1",
+    "aux": "avoir",
+    "pp": "tenu",
+    "femThird": true,
+    "pres": [
+      "tiens",
+      "tiens",
+      "tient",
+      "tenons",
+      "tenez",
+      "tiennent"
+    ],
+    "imp": [
+      "tenais",
+      "tenais",
+      "tenait",
+      "tenions",
+      "teniez",
+      "tenaient"
+    ],
+    "fut": [
+      "tiendrai",
+      "tiendras",
+      "tiendra",
+      "tiendrons",
+      "tiendrez",
+      "tiendront"
+    ],
+    "ex": {
+      "present": [
+        "la porte.",
+        "扶着门。"
+      ],
+      "passe": [
+        "parole jusqu'au bout.",
+        "一直守信用。"
+      ],
+      "imparfait": [
+        "un petit café.",
+        "以前经营过一家小咖啡馆。"
+      ],
+      "futur": [
+        "compte de cet avis.",
+        "会把这个意见考虑进去。"
+      ]
+    }
+  },
+  {
+    "id": "suivre",
+    "inf": "suivre",
+    "zh": "跟随 / 关注",
+    "level": "B1",
+    "aux": "avoir",
+    "pp": "suivi",
+    "femThird": false,
+    "pres": [
+      "suis",
+      "suis",
+      "suit",
+      "suivons",
+      "suivez",
+      "suivent"
+    ],
+    "imp": [
+      "suivais",
+      "suivais",
+      "suivait",
+      "suivions",
+      "suiviez",
+      "suivaient"
+    ],
+    "fut": [
+      "suivrai",
+      "suivras",
+      "suivra",
+      "suivrons",
+      "suivrez",
+      "suivront"
+    ],
+    "ex": {
+      "present": [
+        "ce cours.",
+        "在上这门课。"
+      ],
+      "passe": [
+        "le guide.",
+        "跟着向导走了。"
+      ],
+      "imparfait": [
+        "toute la série.",
+        "以前追完了整部剧。"
+      ],
+      "futur": [
+        "ce conseil.",
+        "会听从这个建议。"
+      ]
+    }
+  },
+  {
+    "id": "vivre",
+    "inf": "vivre",
+    "zh": "生活 / 居住",
+    "level": "B1",
+    "aux": "avoir",
+    "pp": "vécu",
+    "femThird": true,
+    "pres": [
+      "vis",
+      "vis",
+      "vit",
+      "vivons",
+      "vivez",
+      "vivent"
+    ],
+    "imp": [
+      "vivais",
+      "vivais",
+      "vivait",
+      "vivions",
+      "viviez",
+      "vivaient"
+    ],
+    "fut": [
+      "vivrai",
+      "vivras",
+      "vivra",
+      "vivrons",
+      "vivrez",
+      "vivront"
+    ],
+    "ex": {
+      "present": [
+        "à Paris.",
+        "生活在巴黎。"
+      ],
+      "passe": [
+        "une belle année.",
+        "度过了很棒的一年。"
+      ],
+      "imparfait": [
+        "près de la gare.",
+        "以前住在车站附近。"
+      ],
+      "futur": [
+        "une nouvelle étape.",
+        "将迎来新的阶段。"
       ]
     }
   }

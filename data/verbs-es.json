@@ -41,8 +41,20 @@
       "imparfait": [
         "muy puntual.",
         "以前很守时。"
+      ],
+      "futur": [
+        "de gran ayuda.",
+        "会帮上大忙。"
       ]
-    }
+    },
+    "fut": [
+      "seré",
+      "serás",
+      "será",
+      "seremos",
+      "seréis",
+      "serán"
+    ]
   },
   {
     "id": "estar",
@@ -86,8 +98,20 @@
       "imparfait": [
         "en la oficina.",
         "当时在办公室。"
+      ],
+      "futur": [
+        "listo mañana.",
+        "明天会准备好。"
       ]
-    }
+    },
+    "fut": [
+      "estaré",
+      "estarás",
+      "estará",
+      "estaremos",
+      "estaréis",
+      "estarán"
+    ]
   },
   {
     "id": "tener",
@@ -131,8 +155,20 @@
       "imparfait": [
         "un perro.",
         "以前养过一只狗。"
+      ],
+      "futur": [
+        "noticias pronto.",
+        "很快会有消息。"
       ]
-    }
+    },
+    "fut": [
+      "tendré",
+      "tendrás",
+      "tendrá",
+      "tendremos",
+      "tendréis",
+      "tendrán"
+    ]
   },
   {
     "id": "ir",
@@ -176,8 +212,20 @@
       "imparfait": [
         "a la playa.",
         "以前常去海滩。"
+      ],
+      "futur": [
+        "a Granada en mayo.",
+        "五月会去格拉纳达。"
       ]
-    }
+    },
+    "fut": [
+      "iré",
+      "irás",
+      "irá",
+      "iremos",
+      "iréis",
+      "irán"
+    ]
   },
   {
     "id": "hacer",
@@ -221,8 +269,20 @@
       "imparfait": [
         "café temprano.",
         "以前一大早就煮咖啡。"
+      ],
+      "futur": [
+        "lo posible.",
+        "会尽力而为。"
       ]
-    }
+    },
+    "fut": [
+      "haré",
+      "harás",
+      "hará",
+      "haremos",
+      "haréis",
+      "harán"
+    ]
   },
   {
     "id": "poder",
@@ -266,8 +326,20 @@
       "imparfait": [
         "ver el mar.",
         "当时能望见海。"
+      ],
+      "futur": [
+        "ayudar el lunes.",
+        "周一就能帮忙。"
       ]
-    }
+    },
+    "fut": [
+      "podré",
+      "podrás",
+      "podrá",
+      "podremos",
+      "podréis",
+      "podrán"
+    ]
   },
   {
     "id": "querer",
@@ -311,8 +383,20 @@
       "imparfait": [
         "viajar más.",
         "以前想多去旅行。"
+      ],
+      "futur": [
+        "ver el resultado.",
+        "会想看到结果。"
       ]
-    }
+    },
+    "fut": [
+      "querré",
+      "querrás",
+      "querrá",
+      "querremos",
+      "querréis",
+      "querrán"
+    ]
   },
   {
     "id": "decir",
@@ -356,8 +440,20 @@
       "imparfait": [
         "siempre gracias.",
         "以前总说谢谢。"
+      ],
+      "futur": [
+        "la fecha mañana.",
+        "明天会公布日期。"
       ]
-    }
+    },
+    "fut": [
+      "diré",
+      "dirás",
+      "dirá",
+      "diremos",
+      "diréis",
+      "dirán"
+    ]
   },
   {
     "id": "venir",
@@ -401,8 +497,20 @@
       "imparfait": [
         "cada verano.",
         "以前每年夏天都来。"
+      ],
+      "futur": [
+        "con mucho gusto.",
+        "会很乐意来。"
       ]
-    }
+    },
+    "fut": [
+      "vendré",
+      "vendrás",
+      "vendrá",
+      "vendremos",
+      "vendréis",
+      "vendrán"
+    ]
   },
   {
     "id": "hablar",
@@ -446,8 +554,20 @@
       "imparfait": [
         "muy despacio.",
         "当时说得很慢。"
+      ],
+      "futur": [
+        "del tema mañana.",
+        "明天会聊这件事。"
       ]
-    }
+    },
+    "fut": [
+      "hablaré",
+      "hablarás",
+      "hablará",
+      "hablaremos",
+      "hablaréis",
+      "hablarán"
+    ]
   },
   {
     "id": "comer",
@@ -491,8 +611,20 @@
       "imparfait": [
         "en la terraza.",
         "以前常在露台吃。"
+      ],
+      "futur": [
+        "en el centro hoy.",
+        "今天会在市中心吃。"
       ]
-    }
+    },
+    "fut": [
+      "comeré",
+      "comerás",
+      "comerá",
+      "comeremos",
+      "comeréis",
+      "comerán"
+    ]
   },
   {
     "id": "vivir",
@@ -536,8 +668,20 @@
       "imparfait": [
         "cerca del parque.",
         "以前住在公园附近。"
+      ],
+      "futur": [
+        "cerca del mar.",
+        "将来会住在海边。"
       ]
-    }
+    },
+    "fut": [
+      "viviré",
+      "vivirás",
+      "vivirá",
+      "viviremos",
+      "viviréis",
+      "vivirán"
+    ]
   },
   {
     "id": "beber",
@@ -581,8 +725,20 @@
       "imparfait": [
         "agua con gas.",
         "以前常喝气泡水。"
+      ],
+      "futur": [
+        "algo frío luego.",
+        "待会喝点冰的。"
       ]
-    }
+    },
+    "fut": [
+      "beberé",
+      "beberás",
+      "beberá",
+      "beberemos",
+      "beberéis",
+      "beberán"
+    ]
   },
   {
     "id": "tomar",
@@ -626,8 +782,20 @@
       "imparfait": [
         "café sin azúcar.",
         "以前喝无糖咖啡。"
+      ],
+      "futur": [
+        "el primer tren.",
+        "会坐第一班火车。"
       ]
-    }
+    },
+    "fut": [
+      "tomaré",
+      "tomarás",
+      "tomará",
+      "tomaremos",
+      "tomaréis",
+      "tomarán"
+    ]
   },
   {
     "id": "saber",
@@ -671,8 +839,20 @@
       "imparfait": [
         "nadar muy bien.",
         "以前很会游泳。"
+      ],
+      "futur": [
+        "pronto la respuesta.",
+        "很快就会知道答案。"
       ]
-    }
+    },
+    "fut": [
+      "sabré",
+      "sabrás",
+      "sabrá",
+      "sabremos",
+      "sabréis",
+      "sabrán"
+    ]
   },
   {
     "id": "ver",
@@ -716,8 +896,20 @@
       "imparfait": [
         "las estrellas.",
         "以前常看星星。"
+      ],
+      "futur": [
+        "ese filme esta noche.",
+        "今晚会看那部片子。"
       ]
-    }
+    },
+    "fut": [
+      "veré",
+      "verás",
+      "verá",
+      "veremos",
+      "veréis",
+      "verán"
+    ]
   },
   {
     "id": "dar",
@@ -761,8 +953,20 @@
       "imparfait": [
         "clases de música.",
         "以前教音乐课。"
+      ],
+      "futur": [
+        "una vuelta luego.",
+        "待会去逛一圈。"
       ]
-    }
+    },
+    "fut": [
+      "daré",
+      "darás",
+      "dará",
+      "daremos",
+      "daréis",
+      "darán"
+    ]
   },
   {
     "id": "poner",
@@ -806,8 +1010,20 @@
       "imparfait": [
         "flores aquí.",
         "以前常在这儿插花。"
+      ],
+      "futur": [
+        "las llaves aquí.",
+        "会把钥匙放这儿。"
       ]
-    }
+    },
+    "fut": [
+      "pondré",
+      "pondrás",
+      "pondrá",
+      "pondremos",
+      "pondréis",
+      "pondrán"
+    ]
   },
   {
     "id": "salir",
@@ -851,8 +1067,20 @@
       "imparfait": [
         "los sábados.",
         "以前每周六出门。"
+      ],
+      "futur": [
+        "temprano mañana.",
+        "明天一早出发。"
       ]
-    }
+    },
+    "fut": [
+      "saldré",
+      "saldrás",
+      "saldrá",
+      "saldremos",
+      "saldréis",
+      "saldrán"
+    ]
   },
   {
     "id": "leer",
@@ -896,8 +1124,20 @@
       "imparfait": [
         "antes de dormir.",
         "以前睡前看书。"
+      ],
+      "futur": [
+        "el libro en el viaje.",
+        "会在旅途中读这本书。"
       ]
-    }
+    },
+    "fut": [
+      "leeré",
+      "leerás",
+      "leerá",
+      "leeremos",
+      "leeréis",
+      "leerán"
+    ]
   },
   {
     "id": "escribir",
@@ -941,8 +1181,20 @@
       "imparfait": [
         "en un diario.",
         "以前常写日记。"
+      ],
+      "futur": [
+        "un correo esta tarde.",
+        "今天下午会发邮件。"
       ]
-    }
+    },
+    "fut": [
+      "escribiré",
+      "escribirás",
+      "escribirá",
+      "escribiremos",
+      "escribiréis",
+      "escribirán"
+    ]
   },
   {
     "id": "dormir",
@@ -986,8 +1238,20 @@
       "imparfait": [
         "con calma.",
         "以前睡得很安稳。"
+      ],
+      "futur": [
+        "mejor esta noche.",
+        "今晚会睡得更好。"
       ]
-    }
+    },
+    "fut": [
+      "dormiré",
+      "dormirás",
+      "dormirá",
+      "dormiremos",
+      "dormiréis",
+      "dormirán"
+    ]
   },
   {
     "id": "pedir",
@@ -1031,8 +1295,20 @@
       "imparfait": [
         "ayuda siempre.",
         "以前总会求助。"
+      ],
+      "futur": [
+        "mesa para dos.",
+        "会订一张两人桌。"
       ]
-    }
+    },
+    "fut": [
+      "pediré",
+      "pedirás",
+      "pedirá",
+      "pediremos",
+      "pediréis",
+      "pedirán"
+    ]
   },
   {
     "id": "volver",
@@ -1076,7 +1352,19 @@
       "imparfait": [
         "a pie siempre.",
         "以前总是走着回去。"
+      ],
+      "futur": [
+        "el próximo mes.",
+        "下个月会回来。"
       ]
-    }
+    },
+    "fut": [
+      "volveré",
+      "volverás",
+      "volverá",
+      "volveremos",
+      "volveréis",
+      "volverán"
+    ]
   }
 ]
